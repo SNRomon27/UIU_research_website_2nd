@@ -92,11 +92,6 @@ a { color: inherit; text-underline-offset: 3px; }
 
 /* ---------- 4. Header ---------- */
 .site-header { background: var(--night); color: var(--on-dark); }
-.utility { border-bottom: 1px solid var(--line-dark); font-size: 0.8rem; color: var(--on-dark-muted); }
-.utility .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; }
-.utility nav { display: flex; gap: 22px; }
-.utility a { color: var(--on-dark-muted); text-decoration: none; }
-.utility a:hover { color: var(--on-dark); }
 .mainbar { position: sticky; top: 0; z-index: 40; background: var(--night); border-bottom: 1px solid var(--line-dark); }
 .mainbar .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--on-dark); }
@@ -388,7 +383,6 @@ a.icon:hover { background: var(--orange); color: #111; }
   .profile-dialog { overflow-y: auto; }
 }
 @media (max-width: 900px) {
-  .utility { display: none; }
   .nav-toggle { display: inline-flex; }
   .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--night); border-bottom: 3px solid var(--orange); padding: 8px var(--gutter) 20px; }
   .site-nav.open { display: block; }
