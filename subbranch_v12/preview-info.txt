@@ -1,0 +1,3 @@
+branch=subbranch_v12
+commit=5479e6e
+time=2026-12-15T21:02:12Z
