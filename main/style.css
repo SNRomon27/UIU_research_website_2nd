@@ -262,6 +262,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .mosaic span.o { background-color: var(--orange); border-color: var(--orange); }
 .mosaic span.n { background-color: var(--night); border-color: var(--night); }
 .mosaic span.g { background-color: var(--gold); border-color: var(--gold); }
+.mosaic span.t { background-color: #FBD3BC; border-color: #FBD3BC; }
+.mosaic span.c { background-color: var(--cream); }
+.mosaic span.ini { display: grid; place-items: center; color: var(--orange); font-weight: 800; font-size: 0.95rem; letter-spacing: -0.02em; }
 .mosaic span:nth-child(2) { transform: translateY(-14px); }
 .mosaic span:nth-child(4) { transform: translateX(-10px); }
 .mosaic span:nth-child(6) { transform: translateY(10px); }
