@@ -1,0 +1,36 @@
+# Every time something is pushed or merged into main, set "lastUpdated" in data.js to that day's date
+# (Dhaka time). The website footer then shows "Last updated <date>" without anyone editing it by hand.
+name: Update last-updated date
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: last-updated
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    # The commit made below is pushed with the built-in token, which does not start this workflow again.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set the date in data.js
+        run: |
+          TODAY="$(TZ=Asia/Dhaka date +%F)"
+          sed -i -E "s/^([[:space:]]*lastUpdated:[[:space:]]*)\"[0-9-]*\"/\1\"${TODAY}\"/" data.js
+          if git diff --quiet; then
+            echo "lastUpdated is already ${TODAY}."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Update last-updated date to ${TODAY}"
+            git push
+          fi
