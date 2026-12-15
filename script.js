@@ -561,29 +561,36 @@
 
   if (page === "team") {
     $("#team-lead").textContent = G.teamSubtitle || "";
-    // Decorative mosaic beside the title: member photos mixed with coloured squares.
-    var pics = [supervisor].concat(current).map(function (m) { return imgSrc(m.photo); }).filter(Boolean);
-    var pattern = ["p", "o", "c", "n", "p", "g"], pi2 = 0;
-    ["#mosaic-left", "#mosaic-right"].forEach(function (sel, side) {
-      pattern.forEach(function (kind, k) {
-        var s = el("span");
-        if (kind === "p" && pics.length) { s.style.backgroundImage = "url('" + pics[(pi2++ + side) % pics.length] + "')"; }
-        else if (kind !== "p" && kind !== "c") { s.className = kind; }
-        $(sel).appendChild(s);
-      });
-    });
+    // Decorative mosaic beside the title: six tiles on each side (photo, initials tile or solid colour).
+    // Left:  [solid orange] [supervisor]  [cream]       / [Member 1 initials on black] [soft orange] [Rifatuzzaman]
+    // Right: [Samaun]       [solid orange] [Towhid]     / [Raghib on black]            [soft orange] [Dipu]
+    // People are taken from the list in data.js by position (1st member, 2nd member, ...); a missing person shows a solid tile.
+    var byIdx = function (i) { return current[i] || null; };
+    var tile = function (cls, m) {
+      var s = el("span", { class: cls || "" });
+      if (!m) { return s; }
+      var src = imgSrc(m.photo);
+      if (src) { s.style.backgroundImage = "url('" + src + "')"; s.className = (cls ? cls + " " : "") + "pic"; }
+      else { s.className = (cls ? cls + " " : "") + "ini"; s.textContent = initials(m.name); }
+      return s;
+    };
+    var mosaics = {
+      "#mosaic-left":  [tile("o"), tile("", supervisor), tile("c"), tile("n", byIdx(0)), tile("t"), tile("g", byIdx(1))],
+      "#mosaic-right": [tile("", byIdx(2)), tile("o"), tile("", byIdx(3)), tile("n", byIdx(4)), tile("t"), tile("g", byIdx(5))]
+    };
+    Object.keys(mosaics).forEach(function (sel) { mosaics[sel].forEach(function (t) { $(sel).appendChild(t); }); });
 
     function groupOf(m) {
       if (m.isPi) { return "Supervisor"; }
       if (m.status === "alumni") { return "Alumni"; }
       if (m.group) { return m.group; }
-      return /assistant/i.test(m.role || "") ? "Research Assistants" : "Research Students";
+      return /assistant/i.test(m.role || "") ? "Research Assistants" : "Undergraduate Researchers";
     }
     var everyone = [supervisor].concat(current, alumni);
     var groups = [];
     everyone.forEach(function (m) { var g = groupOf(m); if (groups.indexOf(g) === -1) { groups.push(g); } });
     // Fixed order for the usual groups; any other group (a custom "group" in data.js) comes before Alumni.
-    var rank = { "Supervisor": 0, "Research Assistants": 1, "Research Students": 2, "Alumni": 9 };
+    var rank = { "Supervisor": 0, "Research Assistants": 1, "Undergraduate Researchers": 2, "Alumni": 9 };
     groups.sort(function (a, b) { return (a in rank ? rank[a] : 5) - (b in rank ? rank[b] : 5); });
     var tkey = "all", chips = $("#team-chips"), tq = $("#team-search"), out = $("#team-groups");
     function draw() {
