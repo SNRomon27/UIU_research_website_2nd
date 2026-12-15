@@ -72,11 +72,11 @@
     return (parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : "")).toUpperCase();
   }
   // A photo, or the person's initials when there is no photo (or it fails to load).
-  function photo(name, file, cls, phCls) {
+  function photo(name, file, cls, phCls, full) {
     var src = imgSrc(file);
     var ph = function () { return el("div", { class: phCls, "aria-hidden": "true", text: initials(name) }); };
     if (!src) { return ph(); }
-    var img = el("img", { class: cls, src: src, alt: "Photo of " + name, loading: "lazy" });
+    var img = el("img", { class: cls + (full ? " is-full" : ""), src: src, alt: "Photo of " + name, loading: "lazy" });
     img.addEventListener("error", function () { if (img.parentNode) { img.parentNode.replaceChild(ph(), img); } });
     return img;
   }
@@ -289,7 +289,7 @@
     var close = el("button", { class: "dialog-close", type: "button", "aria-label": "Close profile", text: "\u00d7" });
     close.addEventListener("click", function () { dialog.close(); });
     dialog.appendChild(el("div", { class: "profile" }, [
-      photo(m.name, m.photo, "profile-photo", "profile-ph"),
+      photo(m.name, m.photo, "profile-photo", "profile-ph", m.photoFull),
       el("div", { class: "profile-body" }, [
         el("h2", { id: "dlg-name", text: m.name }),
         m.role ? el("p", { class: "profile-role", text: m.role }) : null,
@@ -303,7 +303,7 @@
   }
   function personCard(m) {
     var btn = el("button", { class: "person-card", type: "button", "aria-haspopup": "dialog" }, [
-      photo(m.name, m.photo, "person-photo", "person-ph"),
+      photo(m.name, m.photo, "person-photo", "person-ph", m.photoFull),
       el("p", { class: "person-name", text: m.name }),
       m.role ? el("p", { class: "person-role", text: m.role }) : null,
       el("p", { class: "person-more", text: "View profile" })
@@ -570,7 +570,7 @@
       var s = el("span", { class: cls || "" });
       if (!m) { return s; }
       var src = imgSrc(m.photo);
-      if (src) { s.style.backgroundImage = "url('" + src + "')"; s.className = (cls ? cls + " " : "") + "pic"; }
+      if (src) { s.style.backgroundImage = "url('" + src + "')"; s.className = (cls ? cls + " " : "") + "pic" + (m.photoFull ? " full" : ""); }
       else { s.className = (cls ? cls + " " : "") + "ini"; s.textContent = initials(m.name); }
       return s;
     };

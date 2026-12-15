@@ -229,6 +229,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .person-photo, .person-ph { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 8px; background: var(--cream); transition: transform 0.3s var(--ease); }
 .person-ph { display: grid; place-items: center; background: var(--night); color: var(--orange); font-weight: 800; font-size: 2.4rem; letter-spacing: -0.03em; }
 .person-card:hover .person-photo, .person-card:hover .person-ph { transform: translateY(-3px); }
+/* photoFull: the whole photo in its original proportions (no square crop, no zoom) */
+.person-photo.is-full { aspect-ratio: auto; height: auto; object-fit: contain; }
 .person-name { margin-top: 14px; font-size: 1rem; font-weight: 700; line-height: 1.3; }
 .person-card:hover .person-name { color: var(--orange-ink); }
 .person-role { margin-top: 4px; font-size: 0.86rem; color: var(--muted); }
@@ -262,6 +264,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .mosaic span.o { background-color: var(--orange); border-color: var(--orange); }
 .mosaic span.n { background-color: var(--night); border-color: var(--night); }
 .mosaic span.g { background-color: var(--gold); border-color: var(--gold); }
+.mosaic span.pic.full { background-size: contain; background-repeat: no-repeat; background-position: center; background-color: #fff; }
 .mosaic span.t { background-color: #FBD3BC; border-color: #FBD3BC; }
 .mosaic span.c { background-color: var(--cream); }
 .mosaic span.ini { display: grid; place-items: center; color: var(--orange); font-weight: 800; font-size: 0.95rem; letter-spacing: -0.02em; }
@@ -318,6 +321,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .profile-dialog::backdrop { background: rgba(14, 12, 11, 0.72); }
 .profile { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
 .profile-photo, .profile-ph { width: 100%; height: 100%; min-height: 340px; object-fit: cover; object-position: top center; display: block; background: var(--cream); }
+.profile-photo.is-full { height: auto; min-height: 0; object-fit: contain; align-self: start; background: #fff; }
 .profile-ph { display: grid; place-items: center; background: var(--night); color: var(--orange); font-size: 3.4rem; font-weight: 800; }
 .profile-body { padding: 36px 40px 36px 36px; overflow-y: auto; max-height: calc(100vh - 48px); }
 .profile-body h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); }
@@ -382,6 +386,7 @@ a.icon:hover { background: var(--orange); color: #111; }
   .project-body { padding: 0 24px 28px; }
   .profile { grid-template-columns: minmax(0, 1fr); }
   .profile-photo, .profile-ph { min-height: 0; max-height: 360px; aspect-ratio: 1; }
+  .profile-photo.is-full { max-height: 520px; aspect-ratio: auto; }
   .profile-body { max-height: none; padding: 26px 24px 30px; }
   .profile-dialog { overflow-y: auto; }
 }
