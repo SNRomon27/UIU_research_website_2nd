@@ -73,6 +73,10 @@ Note: GitHub Pages for a **private** repository needs a paid GitHub plan (Pro, T
 
 ---
 
+## The "Last updated" date
+
+The date in the footer is set automatically. A GitHub Action (`.github/workflows/last-updated.yml`) runs every time something is pushed or merged into `main` and writes that day's date (Dhaka time) into `lastUpdated` in `data.js`. It adds a small commit called "Update last-updated date to ..." on `main`. Do not edit `lastUpdated` by hand.
+
 ## How changes are made
 
 Every update goes to a new branch named `subbranch_v1`, `subbranch_v2`, `subbranch_v3`, and so on, for review. A branch is merged into `main` only after it has been checked and approved.
