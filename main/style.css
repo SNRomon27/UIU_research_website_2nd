@@ -226,11 +226,11 @@ a { color: inherit; text-underline-offset: 3px; }
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 32px 20px; }
 #home-people { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 .person-card { display: block; width: 100%; text-align: left; appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
-.person-photo, .person-ph { display: block; width: 100%; aspect-ratio: 1102 / 1428; object-fit: cover; object-position: center top; border-radius: 8px; background: var(--cream); transition: transform 0.3s var(--ease); }
+.person-photo, .person-ph { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 8px; background: var(--cream); transition: transform 0.3s var(--ease); }
 .person-ph { display: grid; place-items: center; background: var(--night); color: var(--orange); font-weight: 800; font-size: 2.4rem; letter-spacing: -0.03em; }
 .person-card:hover .person-photo, .person-card:hover .person-ph { transform: translateY(-3px); }
-/* Every photo box has the proportions of the "photoFull" photo (1102 x 1428), so that photo fills its box exactly (whole, no crop, no bars) and all names line up. Other photos are trimmed at the sides to fit. */
-.person-photo.is-full { height: auto; }
+/* photoFull: the whole photo in its original proportions (no crop, no zoom), fitted inside the same square box as the other photos so the names line up */
+.person-photo.is-full { aspect-ratio: 1; height: auto; object-fit: contain; object-position: center; background: #fff; }
 .person-name { margin-top: 14px; font-size: 1rem; font-weight: 700; line-height: 1.3; }
 .person-card:hover .person-name { color: var(--orange-ink); }
 .person-role { margin-top: 4px; font-size: 0.86rem; color: var(--muted); }
