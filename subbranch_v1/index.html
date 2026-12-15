@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Group</title>
+  <meta name="description" content="Research group in the Department of Electrical and Electronic Engineering, United International University: research focus, publications and team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="utility">
+      <div class="container">
+        <p id="u-where">Department of Electrical and Electronic Engineering &middot; United International University</p>
+        <nav aria-label="Utility"><a href="index.html#join">Join us</a><a href="index.html#contact">Contact</a></nav>
+      </div>
+    </div>
+  </header>
+  <div class="mainbar">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="#0E0C0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h5l3-7 4 13 3-9 2 3h5"/></svg></span><span class="brand-text"><span class="brand-name" id="brand-name">Research Group</span><span class="brand-sub">UIU &middot; EEE</span></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span>Menu</span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li class="has-sub">
+            <a href="ongoing.html">Research</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-research"><span class="sr-only">Show Research submenu</span></button>
+            <ul class="submenu" id="sub-research">
+              <li><a href="ongoing.html">Ongoing Research</a></li>
+              <li><a href="publications.html">Publications</a></li>
+            </ul>
+          </li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 1. Hero: picture, animated signal waves, the two latest papers -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" id="hero-bg"></div>
+      <canvas class="hero-canvas" data-waves aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <p class="eyebrow" id="hero-where" data-reveal></p>
+        <h1 class="hero-title mix" id="hero-title" data-reveal></h1>
+        <p class="hero-text" id="hero-text" data-reveal></p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn-light" href="#about">Learn more <span class="chev" aria-hidden="true"></span></a>
+          <a class="btn btn-outline-light" href="ongoing.html">Our research</a>
+        </div>
+        <a class="hero-join" href="#join" data-reveal><strong>Join us</strong> <span id="hero-join-text"></span> <span class="chev" aria-hidden="true"></span></a>
+      </div>
+      <div class="container hero-latest" id="hero-latest">
+        <a class="hero-latest-label" href="publications.html">Latest publications <span class="chev" aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <!-- 2. About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div data-reveal>
+          <h2 class="eyebrow" id="about-title">About us</h2>
+          <canvas class="scope" id="scope" aria-hidden="true"></canvas>
+        </div>
+        <div class="about-body" id="about-body">
+          <p class="about-lead" id="about-lead" data-reveal></p>
+          <p class="about-sup" id="about-sup" data-reveal></p>
+          <a class="btn btn-dark" href="team.html" data-reveal>Meet the team <span class="chev" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Research focus (dark) -->
+    <section class="section section-deep" aria-labelledby="focus-title">
+      <div class="container">
+        <p class="eyebrow">Research focus</p>
+        <div class="focus-grid">
+          <h2 class="focus-statement" id="focus-title" data-reveal></h2>
+          <div class="focus-side" data-reveal>
+            <h3>How we work</h3>
+            <p id="focus-text"></p>
+          </div>
+        </div>
+        <div class="pillars" id="pillars"></div>
+      </div>
+    </section>
+
+    <!-- 4. Featured publications (tiles) -->
+    <section class="section section-night" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Publications</p>
+            <h2 class="mix" id="featured-title">Recent work, <strong>published</strong></h2>
+          </div>
+          <a class="btn btn-outline-light" href="publications.html">All publications <span class="chev" aria-hidden="true"></span></a>
+        </div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+
+    <!-- 5. Ongoing research -->
+    <section class="section section-cream" aria-labelledby="ongoing-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Ongoing research</p>
+            <h2 class="mix" id="ongoing-title">Work <strong>in progress</strong></h2>
+            <p class="intro">Details are kept brief until publication.</p>
+          </div>
+          <a class="btn btn-line" href="ongoing.html">All ongoing research <span class="chev" aria-hidden="true"></span></a>
+        </div>
+        <div id="home-ongoing"></div>
+      </div>
+    </section>
+
+    <!-- 6. People -->
+    <section class="section" aria-labelledby="people-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">People</p>
+            <h2 class="mix" id="people-title">The people behind <strong>the research</strong></h2>
+          </div>
+          <a class="btn btn-line" href="team.html">Meet the team <span class="chev" aria-hidden="true"></span></a>
+        </div>
+        <ul class="people" id="home-people"></ul>
+      </div>
+    </section>
+
+    <!-- 7. Join -->
+    <section class="join" id="join" aria-labelledby="join-title">
+      <div class="container">
+        <div>
+          <h2 class="mix" id="join-title"></h2>
+          <p id="join-text"></p>
+        </div>
+        <a class="btn btn-dark" id="join-btn" href="#">Get in touch <span class="chev" aria-hidden="true"></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="#0E0C0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h5l3-7 4 13 3-9 2 3h5"/></svg></span><span class="brand-text"><span class="brand-name" id="f-name">Research Group</span><span class="brand-sub">UIU &middot; EEE</span></span></a>
+          <p id="f-where"></p>
+          <a class="mail" id="f-mail" href="#"></a>
+        </div>
+        <nav class="f-col" aria-label="Explore">
+          <p class="f-title">Explore</p>
+          <a href="index.html">Home</a>
+          <a href="ongoing.html">Ongoing Research</a>
+          <a href="publications.html">Publications</a>
+          <a href="team.html">Team</a>
+        </nav>
+        <div class="f-col">
+          <p class="f-title">Supervisor</p>
+          <p id="f-sup"></p>
+          <a href="team.html">Meet the team</a>
+          <a href="index.html#join">Join the group</a>
+        </div>
+        <div class="f-col">
+          <p class="f-title">Affiliations</p>
+          <div id="f-affils"></div>
+        </div>
+      </div>
+      <div class="footer-logos" id="f-logos"></div>
+      <div class="footer-bottom">
+        <p id="f-copy"></p>
+        <nav aria-label="Footer">
+          <button type="button" id="pause-anim" aria-pressed="false">Pause animations</button>
+          <a href="#main" id="to-top">Back to top</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">Please turn on JavaScript to see the content of this page.</p></noscript>
+  <script>
+    // If data.js has a mistake, remember where, so the page can point to it.
+    window.addEventListener("error", function (e) {
+      if (e.filename && /data\.js/.test(e.filename) && !window.__dataError) {
+        window.__dataError = { line: e.lineno, message: e.message };
+      }
+    });
+  </script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

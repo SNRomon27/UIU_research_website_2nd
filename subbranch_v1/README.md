@@ -1,0 +1,84 @@
+# UIU EEE Research Group Website (second design)
+
+A second, separate design of the research group website of the Department of Electrical and Electronic Engineering, United International University. It uses the same content as the first website (`SNRomon27/UIU_EEE_Reseach_Website`): the same papers, people, photos and text.
+
+The layout takes ideas from a modern university research-laboratory website: a dark hero with animated signal waves, headlines that mix light and bold words, a dark focus section with numbered pillars, publication tiles, a people grid with filters and search, and a dark footer. No code, text, images, logos or names from that website are used. The colours (warm near-black, cream and UIU orange), the typeface (Plus Jakarta Sans), the animations and all content are this group's own.
+
+**To change the content, edit `data.js` only.** The other files are the design.
+
+---
+
+## Pages
+
+| Page | File | What it shows |
+|------|------|---------------|
+| Home | `index.html` | Hero with the two latest papers, About us, Research focus, Recent publications (tiles), Ongoing research, People, Join the group |
+| Research -> Ongoing Research | `ongoing.html` | Focus areas and current projects |
+| Research -> Publications | `publications.html` | All papers, newest first: filter by type, search, more papers load as you scroll, Read more, View paper, Cite |
+| Team | `team.html` | Supervisor, Research Assistants, Research Students (filters and search); click a person to read the full profile |
+
+---
+
+## Editing `data.js`
+
+`data.js` has the same sections as in the first website (GROUP, SUPERVISOR, MEMBERS, PAPERS), so an entry can be copied from one website to the other. Each section has a template at its end.
+
+Fields used only by this design (all in the `GROUP` section):
+
+- `heroTitle`: the big headline on the home page. Words between `**` and `**` are shown in bold, e.g. `"Designing **low-power** analog circuits"`.
+- `heroText`: the short line under the headline (`**` also works here).
+- `focusStatement`: the large statement in the dark "Research focus" section.
+- `affiliations[].logo`: a logo file in `images/logos/`, shown in the footer.
+
+Fields from the first design that this design does not use: `heroSlides`, `teamBanner`, `interests`, `showWhere`. They can stay; they are simply ignored.
+
+Team page groups are chosen automatically: the supervisor, then everyone whose `role` contains "Assistant" (Research Assistants), then everyone else (Research Students). To put someone in a different group, add `group: "Group name"` to their entry. `status: "alumni"` moves a person to Alumni.
+
+Photos go in `images/team/` and paper thumbnails (first page of the paper) in `images/papers/`. Write the file name with its folder, e.g. `photo: "team/full-name.jpg"`.
+
+---
+
+## How to open the website
+
+The site is plain HTML, CSS and JavaScript. Nothing to install or build.
+
+**On your computer (quickest)**
+
+1. Download the repository: **Code** -> **Download ZIP**, then extract the ZIP to a folder.
+2. Double-click `index.html`.
+
+**With a local web server (closest to the real site)**
+
+```bash
+git clone https://github.com/SNRomon27/UIU_research_website_2nd.git
+```
+
+```bash
+cd UIU_research_website_2nd
+```
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000 in the browser. Press **Ctrl+C** in the terminal to stop the server.
+
+**Permanent preview link (GitHub Pages)**
+
+The GitHub Action in `.github/workflows/preview.yml` copies every pushed branch to a `gh-pages` branch, so each branch gets its own address and `latest/` always shows the most recent push. To turn it on: **Settings** -> **Pages** -> **Deploy from a branch** -> `gh-pages`, folder `/ (root)`.
+
+Note: GitHub Pages for a **private** repository needs a paid GitHub plan (Pro, Team or Enterprise). On a free plan, use one of the two ways above, or make the repository public.
+
+---
+
+## How changes are made
+
+Every update goes to a new branch named `subbranch_v1`, `subbranch_v2`, `subbranch_v3`, and so on, for review. A branch is merged into `main` only after it has been checked and approved.
+
+---
+
+## Rules
+
+- This website shows names, photos and email addresses. Only add information that the person agrees to show.
+- No personal phone numbers.
+- Keep the quotes `" "`, commas `,` and brackets `{ } [ ]` in `data.js` exactly as in the examples. One missing comma can stop the page from loading; the page then says which line to check.
