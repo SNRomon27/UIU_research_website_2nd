@@ -431,6 +431,25 @@
     if (src) { $("#f-logos").appendChild(u ? el("a", { href: u, target: "_blank", rel: "noopener", title: a.name }, [inner]) : el("span", {}, [inner])); }
     $("#f-affils").appendChild(u ? el("a", { href: u, target: "_blank", rel: "noopener", text: a.name }) : el("p", { text: a.name }));
   });
+  // "Designed by ..." in the footer. Each name opens that person's profile pop-up (same as "View profile").
+  var credits = (G.credits && G.credits.people) || [];
+  if (credits.length) {
+    var cr = $("#f-credit");
+    var everyoneForCredit = [supervisor].concat(current, alumni);
+    cr.appendChild(document.createTextNode((G.credits.label || "Designed by") + " "));
+    credits.forEach(function (c, i) {
+      var person = everyoneForCredit.filter(function (m) { return m.name === c.name; })[0];
+      if (i > 0) { cr.appendChild(document.createTextNode(i === credits.length - 1 ? " and " : ", ")); }
+      if (person) {
+        var btn = el("button", { class: "credit-link", type: "button", "aria-haspopup": "dialog", title: "View profile of " + person.name, text: c.show || person.name });
+        btn.addEventListener("click", function () { openProfile(person); });
+        cr.appendChild(btn);
+      } else {
+        cr.appendChild(document.createTextNode(c.show || c.name));
+      }
+    });
+    cr.hidden = false;
+  }
   $("#f-copy").textContent = "\u00a9 " + new Date().getFullYear() + " " + (G.name || "Research Group") + " \u00b7 " + pi.university + (D.lastUpdated ? " \u00b7 Last updated " + formatDate(D.lastUpdated) : "");
 
   /* =====================================================================
