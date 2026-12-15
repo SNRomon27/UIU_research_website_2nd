@@ -30,6 +30,8 @@ Fields used only by this design (all in the `GROUP` section):
 - `focusStatement`: the large statement in the dark "Research focus" section.
 - `affiliations[].logo`: a logo file in `images/logos/`, shown in the footer.
 
+- `credits`: the "Designed by ..." line in the footer. Each person is `{ name: "<member name exactly as in MEMBERS>", show: "<short name shown>" }`; clicking a name opens that person's profile pop-up. Remove the `credits` block to hide the line.
+
 Fields from the first design that this design does not use: `heroSlides`, `teamBanner`, `interests`, `showWhere`. They can stay; they are simply ignored.
 
 Team page groups are chosen automatically: the supervisor, then everyone whose `role` contains "Assistant" (Research Assistants), then everyone else (Undergraduate Researchers). To put someone in a different group, add `group: "Group name"` to their entry. `status: "alumni"` moves a person to Alumni.

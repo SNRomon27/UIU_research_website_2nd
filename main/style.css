@@ -355,6 +355,8 @@ a.icon:hover { background: var(--orange); color: #111; }
 .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .footer-bottom a, .footer-bottom button { color: var(--on-dark-muted); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 .footer-bottom a:hover, .footer-bottom button:hover { color: var(--orange); }
+.credit-link { color: var(--on-dark) !important; font-weight: 600 !important; text-decoration: underline !important; text-decoration-color: var(--orange) !important; text-underline-offset: 3px; text-decoration-thickness: 2px !important; }
+.credit-link:hover { color: var(--orange) !important; }
 .noscript { padding: 24px var(--gutter); }
 
 /* data.js error screen */

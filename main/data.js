@@ -99,6 +99,17 @@ window.SITE = {
       button: "Get in touch"
     },
 
+    // ---- Footer: "Designed by ..." Each name opens that person's profile pop-up.
+    //      "name" must match the member's name exactly; "show" is the short name displayed. Add or remove people freely. ----
+    credits: {
+      label: "Designed by",
+      people: [
+        { name: "Md. Towhidur Rahaman Nahid", show: "Nahid" },
+        { name: "M. Samaun Nour Romon", show: "Romon" },
+        { name: "Md. Raghib Shahiriyar Hossen Rifat", show: "Raghib" }
+      ]
+    },
+
     // ---- Publications page: how many papers appear at first and each time the visitor scrolls down ----
     publicationsPerLoad: 3,
 
