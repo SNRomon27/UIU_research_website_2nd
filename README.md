@@ -34,7 +34,7 @@ Fields from the first design that this design does not use: `heroSlides`, `teamB
 
 Team page groups are chosen automatically: the supervisor, then everyone whose `role` contains "Assistant" (Research Assistants), then everyone else (Undergraduate Researchers). To put someone in a different group, add `group: "Group name"` to their entry. `status: "alumni"` moves a person to Alumni.
 
-By default a photo is cropped to a square. Add `photoFull: true` to a person to show their photo whole, in its original proportions.
+By default a photo is cropped to a square. Add `photoFull: true` to a person to show their photo whole, in its original proportions, fitted inside the same square box (nothing is cropped or zoomed). In the profile pop-up it is shown at its full size.
 
 Photos go in `images/team/` and paper thumbnails (first page of the paper) in `images/papers/`. Write the file name with its folder, e.g. `photo: "team/full-name.jpg"`.
 
