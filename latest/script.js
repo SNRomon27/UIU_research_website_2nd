@@ -428,12 +428,10 @@
   (G.affiliations || []).filter(visible).forEach(function (a) {
     var u = safeUrl(a.url), src = imgSrc(a.logo);
     var inner = src ? el("img", { src: src, alt: a.name, loading: "lazy" }) : document.createTextNode(a.name);
-    $("#f-logos").appendChild(u ? el("a", { href: u, target: "_blank", rel: "noopener", title: a.name }, [inner]) : el("span", {}, [inner]));
+    if (src) { $("#f-logos").appendChild(u ? el("a", { href: u, target: "_blank", rel: "noopener", title: a.name }, [inner]) : el("span", {}, [inner])); }
     $("#f-affils").appendChild(u ? el("a", { href: u, target: "_blank", rel: "noopener", text: a.name }) : el("p", { text: a.name }));
   });
   $("#f-copy").textContent = "\u00a9 " + new Date().getFullYear() + " " + (G.name || "Research Group") + " \u00b7 " + pi.university + (D.lastUpdated ? " \u00b7 Last updated " + formatDate(D.lastUpdated) : "");
-  $("#pause-anim").addEventListener("click", function () { setPaused(!paused); });
-  $("#to-top").addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
 
   /* =====================================================================
      Pages

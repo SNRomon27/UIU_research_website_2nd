@@ -1,0 +1,308 @@
+// ==========================================================================
+//  DATA FILE  -  this file holds the content of the whole site
+//  This is the ONLY file group members need to edit.
+//  (Design files: the .html pages, style.css and script.js. Please do not edit them.)
+// ==========================================================================
+//
+//  WHAT TO EDIT WHERE
+//  ------------------------------------------------------------------
+//    1. GROUP        group name, tagline, home page text (hero, about, research areas), team banner
+//    2. SUPERVISOR   supervisor's details, short bio and photo (rarely changes)
+//    3. MEMBERS      add yourself here (name, role, photo)
+//    4. PAPERS       4A ongoing papers   |   4B published papers
+//
+//  3 STEPS FOR ANY EDIT
+//  ------------------------------------------------------------------
+//    1. Find your section below (look for the big === banners).
+//    2. Copy the TEMPLATE at the bottom of that section, paste it just above
+//       the template, then delete the "//" at the start of each pasted line.
+//       Keep the comma "," after the closing } or ]
+//    3. Save (commit), then open the page and check that it still loads.
+//       ("lastUpdated" below is set automatically when a change reaches main.)
+//
+//  RULES
+//  ------------------------------------------------------------------
+//    - This repository is PUBLIC. Write only what is fine to show to everyone.
+//      For ongoing work: a title and 1-2 general lines. No methods, no results.
+//    - No personal phone numbers or personal email addresses.
+//    - Keep the quotes " ", commas , and brackets { } [ ] exactly as in the
+//      examples. One missing comma can blank the whole page.
+//    - Photos: put the picture in the "images" folder, then write the file name
+//      exactly (capital/small letters matter), e.g. photo: "rahim.jpg".
+//      No photo? Leave photo: "" and the initials are shown.
+//    - Any field you do not need can stay empty:  ""  (or  []  for lists).
+//    - hidden: true only hides an entry on the page. It is still readable in
+//      this file, so never put private information here.
+//    - Lines that start with // are notes or templates. They do nothing.
+// ==========================================================================
+
+window.SITE = {
+
+  // Set automatically (Dhaka date) each time something is merged into main. Shown in the page footer. Do not edit by hand.
+  lastUpdated: "2026-10-25",
+
+
+  // ========================================================================
+  //  1. GROUP  (title area at the top of the page; rarely changes)
+  // ========================================================================
+  group: {
+    name: "Research Group",   // change when the group name is decided, e.g. "Semiconductor Devices Research Group"
+    tagline: "Ongoing and published research from the Department of Electrical and Electronic Engineering, UIU.",
+    interests: [
+      // "Topic one",
+      // "Topic two"
+    ],
+    // ---- Home page hero. Words between ** ** are shown in bold, e.g. "Designing **low-power** circuits" ----
+    heroTitle: "Designing **low-power** analog circuits for **wearable** electronics",
+    heroText: "**Low-voltage, low-power** analog circuit design for **wearable** front-end applications.",
+
+    // ---- Home page: "Research focus" statement (dark section). ** ** = bold ----
+    focusStatement: "Our research centres on **low-voltage**, **low-power** analog circuit design.",
+
+    // ---- Home page: background picture behind the hero banner (a file inside "images") ----
+    heroImage: "chip-design.svg",
+
+    // ---- Home page: hero slider (3 slides work best). title "" = use the group name. ----
+    heroSlides: [
+      { intro: "welcome to", title: "", text: "Department of Electrical and Electronic Engineering, United International University", button: "Learn more", link: "#about" },
+      { intro: "our research", title: "Low-power analog circuits", text: "Low-voltage, low-power analog circuit design for wearable front-end applications.", button: "Explore research", link: "ongoing.html" },
+      { intro: "meet our", title: "Research team", text: "The supervisor and members of the group.", button: "Meet the team", link: "team.html" }
+    ],
+
+    // ---- Home page: About section ----
+    aboutHeadline: "Designing low-power analog circuits for wearable electronics",
+    about: [
+      "We are a research group in the Department of Electrical and Electronic Engineering at United International University. Our work focuses on low-voltage, low-power circuit design, with an emphasis on analog front-end circuits for wearable applications.",
+      "Our members work together on circuit design and analysis, from the first idea and simulation through to writing up the results for publication.",
+      "Explore our ongoing research, meet our team members, and read our publications on this website."
+    ],
+
+    // ---- Home page: "Our Research" section ----
+    researchIntro: "Our research centres on low-voltage, low-power analog circuit design. The main topics are:",
+    // Cards link to the Ongoing Research page. "image" is optional: a file name inside the "images" folder.
+    areas: [
+      { title: "Low-Power Analog Circuits", text: "Designing analog building blocks that operate at very low supply voltage and power.", image: "area-low-power.svg" },
+      { title: "Wearable Front-Ends", text: "Circuits that acquire and condition signals for compact, battery-powered wearable devices.", image: "area-wearable.svg" },
+      { title: "Low-Voltage Circuit Design", text: "Techniques such as current reuse that keep performance up while supply voltage goes down.", image: "area-low-voltage.svg" }
+    ],
+
+    // ---- Home page: "Affiliations" (logos are optional: a file name inside "images") ----
+    affiliations: [
+      { name: "United International University", logo: "", url: "https://www.uiu.ac.bd" },
+      { name: "Department of Electrical and Electronic Engineering", logo: "logos/eee.png", url: "https://eee.uiu.ac.bd/" }
+    ],
+
+    // ---- Home page: "Join the group" box next to the contact details ----
+    join: {
+      title: "Join the Group",
+      text: "We welcome motivated students and researchers who are interested in low-power circuit design. If you would like to join, please get in touch with the supervisor.",
+      button: "Get in touch"
+    },
+
+    // ---- Publications page: how many papers appear at first and each time the visitor scrolls down ----
+    publicationsPerLoad: 3,
+
+    // ---- Team page banner ----
+    teamSubtitle: "Researchers working on low-power analog circuit design.",
+    teamBanner: "team-banner.svg",   // picture behind "Meet the team": a file inside "images". Replace with a real team photo, e.g. "team.jpg"
+
+    // Optional, off for now:
+    showWhere: false          // true = show "Department..., University" above the title
+  },
+
+
+  // ========================================================================
+  //  2. SUPERVISOR  (rarely changes)
+  // ========================================================================
+  pi: {
+    name: "Dr. Md. Iqbal Bahar Chowdhury",
+    authorName: "Md. Iqbal Bahar Chowdhury",   // spelling used in author lists, so it is highlighted. Do not change.
+    title: "Professor",
+    department: "Department of Electrical and Electronic Engineering",
+    university: "United International University",
+    email: "iqbal@eee.uiu.ac.bd",
+    // bio can be one string or a list of paragraphs (like the Team page of a lab website).
+    // Biography written from his UIU faculty profile (https://eee.uiu.ac.bd/faculty/iqbal/). Personal phone number deliberately not included.
+    bio: [
+      "Dr. Md. Iqbal Bahar Chowdhury is a Professor in the Department of Electrical and Electronic Engineering at United International University (UIU), Dhaka, and the supervisor of this research group. He received his B.Sc. Engg. (1996), M.Sc. Engg. (2000) and Ph.D. (2011) in Electrical and Electronic Engineering from the Bangladesh University of Engineering and Technology (BUET), Dhaka.",
+      "He began his academic career in 1999 as a Lecturer at Ahsanullah University of Science and Technology, then taught at the University of Asia Pacific, Dhaka, where he became an Assistant Professor and also served as Head of the Department of Computer Science and Engineering, before joining the Department of Electrical and Electronic Engineering at UIU in 2013.",
+      "His publications cover semiconductor device modeling, including solar cells, bipolar and heterojunction transistors and MOSFETs. Recent work with his group spans low-voltage analog and RF circuit design and nanoscale device-based sensors. He has served as a reviewer for IEEE Transactions on Electron Devices, the International Journal of Integrated Electronics, the Journal of Institute Engineers, Bangladesh, and international conferences such as ICDRET."
+    ],
+    // Profile icons on the Team page (leave "" to show a greyed-out icon).
+    linkedin: "https://www.linkedin.com/in/dr-md-iqbal-bahar-chowdhury-b307021b/",
+    uiu: "https://eee.uiu.ac.bd/faculty/iqbal/",
+    // Optional extra link buttons on the Team page, e.g. { label: "Google Scholar", url: "https://..." }
+    links: [],
+    photo: "ibcsir.jpg"       // file inside the "images" folder
+  },
+
+
+  // ========================================================================
+  //  3. MEMBERS  (the supervisor is added automatically at the top)
+  //     Only "name" is required. role, bio, interest and photo can be "".
+  //     "bio" is a short biography shown on the Team page (falls back to "interest").
+  //     Optional: linkedin: "https://www.linkedin.com/in/..." shows a LinkedIn icon (greyed out when empty).
+  //     Optional: email: "name@example.com" shows an email icon (hidden when empty). This repository is PUBLIC.
+  //     Optional: uiu: "https://..." shows a UIU profile icon.
+  //     Optional: links: [{ label: "ORCID", url: "https://..." }] adds link buttons to the profile.
+  //     Optional: status: "alumni" moves the person to the Alumni list (name and role only).
+  // ========================================================================
+  members: [
+
+    // ---- Add new members ABOVE the template below (keep the comma) ----
+
+    // Members 2 to 6 have real names, photos (images/team) and LinkedIn addresses. Still to add for members 3 to 6:
+    // role and biography. Dipu Chandra Sarker's email is still empty.
+    // "Member Name 1" is a PLACEHOLDER: replace the name, role, biography, photo and LinkedIn address.
+    { name: "Member Name 1", role: "Research Assistant", group: "Research Assistants", bio: "Short biography to be added: academic background, research interests and current work.", linkedin: "", photo: "" },
+    { name: "Rifatuzzaman Apu", role: "Research Assistant", bio: "Rifatuzzaman Apu received his B.Sc. degree in Electrical and Electronic Engineering from United International University (UIU), Bangladesh. He is currently a Research Assistant in the Department of Electrical and Electronic Engineering at UIU, specializing in CMOS analog and mixed-signal IC design. His research experience includes the design, simulation, and physical layout of OTAs, LNAs, biomedical analog front-ends, a 45-nm CMOS-based fetal ECG monitoring system with machine-learning-based health assessment, a 45-nm CMOS-based leadless pacemaker, and RF circuits. He has also designed a double-balanced Gilbert mixer using the IHP SG13G2 130-nm RF CMOS technology. His technical expertise includes Cadence Virtuoso, Xschem, Xyce, and Ngspice. His research interests include low-power analog ICs, RFICs, biomedical circuits, and sensor interfaces.", linkedin: "https://www.linkedin.com/in/rifatuzzaman-apu-69230229a/", email: "rifatuzzamanapu@gmail.com", links: [{ label: "Google Scholar", url: "https://scholar.google.com/citations?user=FwOe0kAAAAAJ&hl=en" }], photo: "team/rifatuzzaman-apu.jpg" },
+    { name: "M. Samaun Nour Romon", role: "Undergraduate Researcher", bio: "M. Samaun Nour Romon is a final-year B.Sc. student in Electrical and Electronic Engineering at United International University (UIU), Dhaka, Bangladesh. His research focuses on edge-deployed computer vision, machine learning anomaly detection, and VLSI circuit design. Currently, he is developing an intelligent multi-camera surveillance and access-control system leveraging YOLO11 and trajectory tracking on embedded platforms (Raspberry Pi 5, ESP32), mentored by Dr. Siddique Md. Lutful Kabir. His broader technical interests span RTL design and verification (Verilog HDL) and physical layout design in Cadence Virtuoso. Alongside his research, he serves as President of the UIU Electrical and Electronic Club (UIUEEC).", linkedin: "https://www.linkedin.com/in/msamaun27/", email: "samaun.romon@gmail.com", photo: "team/samaun-nour-romon.jpg" },
+    { name: "Md. Towhidur Rahaman Nahid", role: "Undergraduate Researcher", bio: [
+      "Md. Towhidur Rahaman Nahid is an undergraduate student in the Department of Electrical and Electronic Engineering with research interests in Embedded Systems, Robotics, Artificial Intelligence, VLSI, and Analog Circuit Design. His work focuses on integrating machine learning with embedded systems to develop intelligent and efficient hardware-based solutions. Alongside embedded system research, he is actively involved in chip design and analog circuit development, with particular interests in low-power and low-noise circuit design.",
+      "His current research activities span both embedded intelligence and integrated circuit design, where he explores hardware-software integration, efficient computing architectures, and innovative electronic systems. He also has experience working on various power electronics projects and developing practical engineering solutions."
+    ], linkedin: "https://www.linkedin.com/in/md-towhidur-rahaman-nahid-267653259/", email: "towhidnahidcf@gmail.com", photo: "team/towhidur-rahaman-nahid.jpg" },
+    { name: "Md. Raghib Shahiriyar Hossen Rifat", role: "Undergraduate Researcher", bio: "Raghib Shahiriyar is a final-year student of Electrical and Electronic Engineering at United International University, Dhaka. His academic and professional interests include 3D design, embedded systems, PCB design, and the Internet of Things (IoT). He has experience in mechanical modeling and product design using SOLIDWORKS and Blender, alongside embedded hardware development and Flutter-based mobile application development. As a SOLIDWORKS Certified Associate (CSWA), he has also worked on commercial PCB and 3D design projects and integrated hardware-software solutions. He is committed to developing practical engineering solutions through thoughtful design, technical expertise, and continuous learning.", linkedin: "https://www.linkedin.com/in/raghib-shahiriyar/", email: "raghib2641@gmail.com", photoFull: true, photo: "team/raghib-shahiriyar-rifat.jpg" },
+    { name: "Dipu Chandra Sarker", role: "Undergraduate Researcher", bio: [
+      "Dipu Chandra Sarker is an undergraduate student in the Department of Electrical and Electronic Engineering with research interests in Analog and Mixed-Signal IC Design, VLSI, Biomedical Circuits, Embedded Machine Learning Systems, and Power Electronics. His work focuses on ultra-low-power analog integrated circuit design for wearable biomedical applications. He is currently designing a nano-watt, low-noise OTA in 45-nm CMOS for wearable ECG front-ends.",
+      "He has hands-on experience with the full analog design flow in Cadence Virtuoso, from schematic design to post-layout verification. He is also exploring machine learning applications for intelligent embedded systems. In addition, he has worked on several hardware projects, developing practical engineering solutions."
+    ], linkedin: "https://www.linkedin.com/in/dipu-chandra-sarker-879900317/", email: "dipusarkerpalash47@gmail.com", photo: "team/dipu-chandra-sarker.jpg" },
+
+    // Template - copy it up here, then delete the // at the start of each line:
+    // { name: "Full name", role: "Research student", bio: "Two or three lines about the member.", linkedin: "https://www.linkedin.com/in/...", links: [], interest: "One line about their research", photo: "full-name.jpg" },
+
+  ],
+
+
+  // ========================================================================
+  //  4. PAPERS
+  //     Every paper needs  type: "ongoing"  or  type: "published".
+  //     The page sorts them by type, so the order in this file does not matter.
+  //     Authors: write the names in the order shown on the paper.
+  //     To move an ongoing paper to Published: change type to "published",
+  //     delete status and description, add venue, pages, year (and links).
+  // ========================================================================
+  papers: [
+
+    // ======================================================================
+    //  4A. ONGOING PAPERS
+    //      Required: type, title.  Optional: status, description, image, authors, links.
+    //      status examples: "Data collection", "Writing", "Under review"
+    // ======================================================================
+
+    // ---- Add new ongoing papers ABOVE the template below (keep the comma) ----
+
+    {
+      type: "ongoing",
+      title: "A 1-V Ultra-Low-Power Recycling Current-Reuse OTA for Wearable Analog Front-End Applications",
+      status: "Writing",
+      description: "Low-voltage, low-power analog circuit design for wearable front-end applications.",
+      image: "project-ota.svg",   // optional picture: a file inside "images"
+      authors: ["Md. Iqbal Bahar Chowdhury", "Author name", "Author name"],
+      links: []
+    },
+
+    // Template - copy it up here, then delete the // at the start of each line:
+    // {
+    //   type: "ongoing",
+    //   title: "Paper title",
+    //   status: "Writing",
+    //   description: "One or two general lines about the topic. No methods or results before publication.",
+    //   image: "project-name.jpg",
+    //   authors: ["Md. Iqbal Bahar Chowdhury", "Member name", "Member name"],
+    //   links: []
+    // },
+
+
+    // ======================================================================
+    //  4B. PUBLISHED PAPERS
+    //      Required: type, title, year.  Optional: date, kind, venue, pages, description, image, authors, url, links.
+    //      They appear on the Publications page, newest year first.
+    // ======================================================================
+
+    // ---- Add new published papers ABOVE the template below (keep the comma) ----
+
+    // Newest first. "url" is where a click on the paper's card goes (the publisher's page, via its DOI).
+    // "description" is the short text shown on the cards (home page and Publications page).
+    // Details below were checked against each paper's DOI record (Crossref).
+
+    // Research Square PREPRINT (version 1, not yet in a journal).
+    {
+      type: "published",
+      title: "A BDPR-Feedback-Based LNA with Programmable RF Metrics in Real-World Settings for Wideband Wireless Communication Systems",
+      venue: "Research Square (preprint, version 1)",
+      pages: "",
+      year: 2026,
+      date: "2026-10-14",
+      kind: "Preprint",
+      description: "A low-voltage (0.6 V), low-power low-noise amplifier for 1.8-4.0 GHz wideband wireless systems, with a tunable bulk-driven pseudo-resistor feedback. Simulations show a 1.66 dB noise figure and 14.18 dB gain at 3.6 GHz while using 6 mW.",
+      image: "papers/researchsquare-bdpr-lna.jpg",   // first page of the preprint
+      authors: ["Md. Iqbal Bahar Chowdhury", "Rifatuzzaman Apu", "Muhammad Johirul Islam", "Ho Soonmin"],
+      url: "https://doi.org/10.21203/rs.3.rs-11078284/v1",
+      links: [{ label: "DOI", url: "https://doi.org/10.21203/rs.3.rs-11078284/v1" }]
+    },
+
+    {
+      type: "published",
+      title: "Optimized rGO/NiCoFe2O4 nanocomposites synthesized via sol\u2013gel auto-combustion for supercapacitor applications",
+      venue: "Scientific Reports, vol. 16, no. 1",
+      pages: "Art. 25554",
+      year: 2026,
+      date: "2026-06-04",
+      kind: "Journal article",
+      description: "Composition-tuned rGO/NiCoFe2O4 nanocomposites made by a modified Hummers' method and sol\u2013gel auto-combustion. In 3 M KOH the optimized RNC80 sample reaches a specific capacitance of 275 F/g (GCD) and 250 F/g (CV).",
+      image: "papers/scientific-reports-rgo-nicofe2o4.jpg",   // first page of the paper
+      authors: ["Sajid Naeem", "Novman Nabeel", "Prabhpreet Kaur", "Alok Jain", "Kailash Chandra Juglan", "Dilawar Husain", "Ho SoonMin", "Md. Iqbal Bahar Chowdhury"],
+      url: "https://doi.org/10.1038/s41598-026-56424-6",
+      links: [{ label: "DOI", url: "https://doi.org/10.1038/s41598-026-56424-6" }]
+    },
+
+    {
+      type: "published",
+      title: "A Subpicowatt Vertical Tunnel FET pH Sensor with Near-Nernstian Sensitivity for Point-of-Care Diagnostics",
+      venue: "ACS Applied Electronic Materials, vol. 8, no. 8",
+      pages: "pp. 3530-3543",
+      year: 2026,
+      date: "2026-04-13",
+      kind: "Journal article",
+      description: "A vertical tunnel FET pH sensor that works at subpicowatt power and responds close to the ideal Nernstian limit, aimed at point-of-care diagnostics.",
+      image: "papers/acs-aem-tunnel-fet-ph-sensor.jpg",   // figures from the paper's supporting information (the paper PDF was not available)
+      imageAlt: "Device schematic, circuit and simulation plots from the paper's supporting information",   // optional description of the picture for screen readers
+      authors: ["Muhammad Johirul Islam", "Md. Iqbal Bahar Chowdhury"],
+      url: "https://doi.org/10.1021/acsaelm.6c00117",
+      links: [{ label: "DOI", url: "https://doi.org/10.1021/acsaelm.6c00117" }]
+    },
+
+    {
+      type: "published",
+      title: "A 0.9 V, Ultra-Low-Power OTA with Low NEF and High CMRR for Batteryless Biomedical Front-Ends",
+      venue: "Electronics (MDPI), vol. 14, no. 22",
+      pages: "Art. 4520",
+      year: 2025,
+      date: "2025-11-19",
+      kind: "Journal article",
+      description: "An ultra-low-power operational transconductance amplifier for batteryless biomedical front-ends. Post-layout simulations in 45 nm CMOS at 0.9 V show 49.3 nW power, 144.9 dB CMRR and a noise efficiency factor of 1.023.",
+      image: "papers/electronics-ota-batteryless.jpg",   // first page of the paper
+      authors: ["Md. Zubair Alam Emon", "Rifatuzzaman Apu", "Mohamed B. Elamien"],
+      url: "https://doi.org/10.3390/electronics14224520",
+      links: [{ label: "DOI", url: "https://doi.org/10.3390/electronics14224520" }]
+    },
+
+    // Template - copy it up here, then delete the // at the start of each line:
+    // {
+    //   type: "published",
+    //   title: "Paper title",
+    //   venue: "Journal or conference name",
+    //   pages: "pp. 1-4",
+    //   year: 2027,
+    //   date: "2027-03-15",              // optional, used for sorting and shown as month and year
+    //   kind: "Journal article",         // or "Preprint", "Conference paper", ... (used for the filter on the Publications page)
+    //   description: "One or two short lines about the paper.",
+    //   image: "papers/paper-name.jpg",   // thumbnail of the first page of the paper (optional)
+    //   imageAlt: "First page of the paper",   // optional: what the picture shows, for screen readers
+    //   authors: ["Md. Iqbal Bahar Chowdhury", "Member name", "Member name"],
+    //   url: "https://doi.org/...",   // where a click on the card goes (publisher's page)
+    //   links: [{ label: "DOI", url: "https://doi.org/..." }]
+    // },
+
+  ]
+};
