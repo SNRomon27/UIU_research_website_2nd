@@ -15,7 +15,7 @@ The layout takes ideas from a modern university research-laboratory website: a d
 | Home | `index.html` | Hero with the two latest papers, About us, Research focus, Recent publications (tiles), Ongoing research, People, Join the group |
 | Research -> Ongoing Research | `ongoing.html` | Focus areas and current projects |
 | Research -> Publications | `publications.html` | All papers, newest first: filter by type, search, more papers load as you scroll, Read more, View paper, Cite |
-| Team | `team.html` | Supervisor, Research Assistants, Research Students (filters and search); click a person to read the full profile |
+| Team | `team.html` | Supervisor, Research Assistants, Undergraduate Researchers (filters and search); click a person to read the full profile |
 
 ---
 
@@ -32,7 +32,7 @@ Fields used only by this design (all in the `GROUP` section):
 
 Fields from the first design that this design does not use: `heroSlides`, `teamBanner`, `interests`, `showWhere`. They can stay; they are simply ignored.
 
-Team page groups are chosen automatically: the supervisor, then everyone whose `role` contains "Assistant" (Research Assistants), then everyone else (Research Students). To put someone in a different group, add `group: "Group name"` to their entry. `status: "alumni"` moves a person to Alumni.
+Team page groups are chosen automatically: the supervisor, then everyone whose `role` contains "Assistant" (Research Assistants), then everyone else (Undergraduate Researchers). To put someone in a different group, add `group: "Group name"` to their entry. `status: "alumni"` moves a person to Alumni.
 
 Photos go in `images/team/` and paper thumbnails (first page of the paper) in `images/papers/`. Write the file name with its folder, e.g. `photo: "team/full-name.jpg"`.
 

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications | Research Group</title>
+  <meta name="description" content="Published papers of the group.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="publications">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="mainbar">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="#0E0C0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h5l3-7 4 13 3-9 2 3h5"/></svg></span><span class="brand-text"><span class="brand-name" id="brand-name">Research Group</span><span class="brand-sub">UIU &middot; EEE</span></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span>Menu</span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-sub">
+            <a href="ongoing.html" aria-current="page">Research</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-research"><span class="sr-only">Show Research submenu</span></button>
+            <ul class="submenu" id="sub-research">
+              <li><a href="ongoing.html">Ongoing Research</a></li>
+              <li><a href="publications.html" aria-current="page">Publications</a></li>
+            </ul>
+          </li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="index.html#join">Join us</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="container">
+        <p class="crumbs"><a href="index.html">Home</a> &rsaquo; Publications</p>
+        <p class="eyebrow">Research</p>
+        <h1 class="mix" id="page-title">Read our <strong>papers</strong></h1>
+        <p class="lead" id="pubs-count"></p>
+      </div>
+    </section>
+    <section class="section" style="padding-top: 0" aria-label="Publication list">
+      <div class="container">
+        <div class="toolbar">
+          <div id="pub-chips" role="group" aria-label="Publication type" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+          <label class="search"><span class="sr-only">Search papers by title, author or journal</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="pub-search" type="search" placeholder="Search papers..."></label>
+        </div>
+        <ol class="pubs" id="pubs-list"></ol>
+        <div class="pubs-more">
+          <p class="pubs-status" id="pubs-status" role="status" aria-live="polite"></p>
+          <button class="btn btn-line" id="pubs-btn" type="button" hidden>Load more papers</button>
+          <div id="pubs-sentinel" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="#0E0C0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h5l3-7 4 13 3-9 2 3h5"/></svg></span><span class="brand-text"><span class="brand-name" id="f-name">Research Group</span><span class="brand-sub">UIU &middot; EEE</span></span></a>
+          <p id="f-where"></p>
+          <a class="mail" id="f-mail" href="#"></a>
+        </div>
+        <nav class="f-col" aria-label="Explore">
+          <p class="f-title">Explore</p>
+          <a href="index.html">Home</a>
+          <a href="ongoing.html">Ongoing Research</a>
+          <a href="publications.html">Publications</a>
+          <a href="team.html">Team</a>
+        </nav>
+        <div class="f-col">
+          <p class="f-title">Supervisor</p>
+          <p id="f-sup"></p>
+          <a href="team.html">Meet the team</a>
+          <a href="index.html#join">Join the group</a>
+        </div>
+        <div class="f-col">
+          <p class="f-title">Affiliations</p>
+          <div id="f-affils"></div>
+        </div>
+      </div>
+      <div class="footer-logos" id="f-logos"></div>
+      <div class="footer-bottom">
+        <p id="f-copy"></p>
+        <nav aria-label="Footer">
+          <button type="button" id="pause-anim" aria-pressed="false">Pause animations</button>
+          <a href="#main" id="to-top">Back to top</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">Please turn on JavaScript to see the content of this page.</p></noscript>
+  <script>
+    // If data.js has a mistake, remember where, so the page can point to it.
+    window.addEventListener("error", function (e) {
+      if (e.filename && /data\.js/.test(e.filename) && !window.__dataError) {
+        window.__dataError = { line: e.lineno, message: e.message };
+      }
+    });
+  </script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
