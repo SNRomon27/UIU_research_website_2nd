@@ -39,7 +39,7 @@
 window.SITE = {
 
   // Set automatically (Dhaka date) each time something is merged into main. Shown in the page footer. Do not edit by hand.
-  lastUpdated: "2026-10-25",
+  lastUpdated: "2026-12-16",
 
 
   // ========================================================================
