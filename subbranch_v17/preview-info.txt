@@ -1,0 +1,3 @@
+branch=subbranch_v17
+commit=a80f4ac
+time=2026-12-16T07:52:04Z
