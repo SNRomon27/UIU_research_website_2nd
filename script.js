@@ -621,7 +621,10 @@
         any = true;
         var ul = el("ul", { class: "people" });
         list.forEach(function (m) { ul.appendChild(personCard(m)); });
-        out.appendChild(el("section", { class: "group-block" }, [el("h2", { text: g }), ul]));
+        // Small leading groups (the supervisor, the research assistants) sit centred instead of hugging the left edge.
+        var centred = g === "Supervisor" || g === "Research Assistants";
+        if (centred) { ul.className += " people-center"; }
+        out.appendChild(el("section", { class: "group-block" + (centred ? " is-centred" : "") }, [el("h2", { text: g }), ul]));
       });
       if (!any) { out.appendChild(el("p", { class: "empty", text: "No one matches that search." })); }
       Array.prototype.forEach.call(chips.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-key") === tkey)); });
