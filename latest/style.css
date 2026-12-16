@@ -316,10 +316,6 @@ a { color: inherit; text-underline-offset: 3px; }
 .group-block { margin-top: 48px; }
 .group-block h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); font-weight: 400; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
 
-/* Small groups (supervisor, research assistants): same card width as the grid, but centred as a row */
-.people.people-center { grid-template-columns: repeat(auto-fit, minmax(180px, 190px)); justify-content: center; }
-.group-block.is-centred h2 { text-align: center; }
-
 /* Profile dialog */
 .profile-dialog { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 14px; background: var(--paper); color: var(--text); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6); }
 .profile-dialog::backdrop { background: rgba(14, 12, 11, 0.72); }
@@ -413,8 +409,7 @@ a.icon:hover { background: var(--orange); color: #111; }
 @media (max-width: 640px) {
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .tile { min-height: 300px; }
-  .people, .people.people-center { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; justify-content: stretch; }
-  .group-block.is-centred h2 { text-align: left; }
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .pub { grid-template-columns: minmax(0, 1fr) 78px; gap: 16px; }
   .pub-thumb { width: 78px; }
   .search { margin-left: 0; min-width: 0; flex-basis: 100%; }
