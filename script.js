@@ -741,7 +741,7 @@
     var accepted = ongoing.filter(function (p) { return /accept/i.test(p.status || ""); }).length;
     var people = {};
     ongoing.forEach(function (p) { (p.authors || []).forEach(function (a) { people[a] = 1; }); });
-    [[ongoing.length, "Projects"], [accepted, "Accepted"], [Object.keys(people).length, "Researchers"]].forEach(function (f) {
+    [[ongoing.length, "Projects"], [accepted, "Accepted"], [Object.keys(people).length, "Authors"]].forEach(function (f) {
       $("#og-stats").appendChild(el("div", {}, [el("dt", { text: f[1] }), el("dd", { text: String(f[0]) })]));
     });
 
