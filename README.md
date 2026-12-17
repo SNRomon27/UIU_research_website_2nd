@@ -13,7 +13,7 @@ The layout takes ideas from a modern university research-laboratory website: a d
 | Page | File | What it shows |
 |------|------|---------------|
 | Home | `index.html` | Hero with the two latest papers, About us, Research focus, Recent publications (tiles), Ongoing research, People, Join the group |
-| Research -> Ongoing Research | `ongoing.html` | Focus areas and current projects |
+| Research -> Ongoing Research | `ongoing.html` | Focus areas and current projects as tiles; "View details" opens a short overview and the author contributions |
 | Research -> Publications | `publications.html` | All papers, newest first: filter by type, search, more papers load as you scroll, Read more, View paper, Cite |
 | Team | `team.html` | Supervisor, Research Assistants, Undergraduate Researchers (filters and search); click a person to read the full profile |
 
@@ -27,10 +27,17 @@ Fields used only by this design (all in the `GROUP` section):
 
 - `heroTitle`: the big headline on the home page. Words between `**` and `**` are shown in bold, e.g. `"Designing **low-power** analog circuits"`.
 - `heroText`: the short line under the headline (`**` also works here).
-- `focusStatement`: the large statement in the dark "Research focus" section.
+- `focusStatement`: the large statement in the "Research focus" section.
 - `affiliations[].logo`: a logo file in `images/logos/`, shown in the footer.
 
 - `credits`: the "Designed by ..." line in the footer. Each person is `{ name: "<member name exactly as in MEMBERS>", show: "<short name shown>" }`; clicking a name opens that person's profile pop-up. Remove the `credits` block to hide the line.
+
+Ongoing projects (`papers` with `type: "ongoing"`) appear as tiles in the order they are written in `data.js`. Each one can have:
+- `description`: one line shown on the tile.
+- `overview`: the short abstract shown by **View details**.
+- `contributions`: who did what, shown by **View details**, e.g. `[{ name: "Rifatuzzaman Apu", role: "Circuit design and simulation" }]`. While it is empty, the pop-up lists the authors instead.
+- `venue`: e.g. `"ICECE (Accepted)"`.
+- In `title`, `description` and `overview`, `_{...}` is shown as a subscript, e.g. `MoS_{2}` or `g_{m}/I_{D}`.
 
 Fields from the first design that this design does not use: `heroSlides`, `teamBanner`, `interests`, `showWhere`. They can stay; they are simply ignored.
 

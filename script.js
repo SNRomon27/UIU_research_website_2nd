@@ -54,6 +54,15 @@
     return node;
   }
   function plain(str) { return String(str || "").replace(/\*\*/g, ""); }
+  // Titles and overviews may contain _{...} for subscripts (e.g. "MoS_{2}"). Built as nodes, never parsed as HTML.
+  function richText(node, str) {
+    String(str || "").split(/_\{([^}]*)\}/).forEach(function (part, i) {
+      if (!part) { return; }
+      node.appendChild(i % 2 ? el("sub", { text: part }) : document.createTextNode(part));
+    });
+    return node;
+  }
+  function plainSub(str) { return String(str || "").replace(/_\{([^}]*)\}/g, "$1"); }
   function safeUrl(u) { return typeof u === "string" && /^https?:\/\//i.test(u.trim()) ? u.trim() : null; }
   // A file name inside "images", optionally in a sub-folder (e.g. "team/name.jpg"). No "..", no leading slash.
   function imgSrc(file) {
@@ -80,11 +89,13 @@
     img.addEventListener("error", function () { if (img.parentNode) { img.parentNode.replaceChild(ph(), img); } });
     return img;
   }
+  // Lab members (names exactly as in MEMBERS) are shown a little bolder in author lists.
+  function isMemberName(n) { return (D.members || []).some(function (m) { return m.name === n; }); }
   function authorList(authors) {
     var wrap = el("span");
     (authors || []).forEach(function (a, i) {
       if (i > 0) { wrap.appendChild(document.createTextNode(i === authors.length - 1 ? " and " : ", ")); }
-      wrap.appendChild(a === pi.authorName ? el("span", { class: "is-pi", text: a }) : document.createTextNode(a));
+      wrap.appendChild(a === pi.authorName ? el("span", { class: "is-pi", text: a }) : (isMemberName(a) ? el("span", { class: "is-member", text: a }) : document.createTextNode(a)));
     });
     return wrap;
   }
@@ -255,17 +266,61 @@
     li._fit = function () { fitters.forEach(function (b) { b._fit(); }); };
     return li;
   }
-  function projectCard(p) {
+  // Ongoing project tile: picture, number and status, title, one line, authors and a "View details" button.
+  function projectCard(p, i) {
     var src = imgSrc(p.image);
-    return el("article", { class: "project" + (src ? "" : " no-img"), "data-reveal": "" }, [
-      src ? el("img", { class: "project-img", src: src, alt: "", loading: "lazy" }) : null,
-      el("div", { class: "project-body" }, [
-        p.status ? el("span", { class: "status", text: p.status }) : null,
-        el("h3", { text: p.title }),
-        p.description ? el("p", { class: "project-desc", text: p.description }) : null,
-        el("p", { class: "project-authors" }, [authorList(p.authors)])
+    var btn = el("button", { class: "btn btn-dark btn-sm ptile-btn", type: "button" }, ["View details", chev()]);
+    btn.addEventListener("click", function () { openProject(p, i); });
+    return el("article", { class: "ptile" + (src ? "" : " no-img"), "data-reveal": "" }, [
+      src ? el("div", { class: "ptile-media" }, [el("img", { class: "ptile-img", src: src, alt: "", loading: "lazy" })]) : null,
+      el("div", { class: "ptile-body" }, [
+        el("p", { class: "ptile-meta" }, [el("span", { class: "ptile-num", text: (i < 9 ? "0" : "") + (i + 1) }), p.status ? el("span", { class: "status", text: p.status }) : null]),
+        richText(el("h3", {}), p.title),
+        p.description ? richText(el("p", { class: "ptile-desc" }), p.description) : null,
+        el("p", { class: "ptile-authors" }, [authorList(p.authors)]),
+        btn
       ])
     ]);
+  }
+  // "View details": a short overview of the project and who did what.
+  var projDialog = null;
+  function openProject(p, i) {
+    if (!projDialog) {
+      projDialog = el("dialog", { class: "profile-dialog project-dialog", "aria-labelledby": "pd-title" });
+      projDialog.addEventListener("click", function (e) { if (e.target === projDialog) { projDialog.close(); } });
+      document.body.appendChild(projDialog);
+    }
+    projDialog.textContent = "";
+    var src = imgSrc(p.image), contrib = (p.contributions || []).filter(function (c) { return c && c.name; });
+    var close = el("button", { class: "dialog-close", type: "button", "aria-label": "Close details", text: "\u00d7" });
+    close.addEventListener("click", function () { projDialog.close(); });
+    var people;
+    if (contrib.length) {
+      people = el("ul", { class: "pd-contrib" }, contrib.map(function (c) {
+        return el("li", {}, [authorList([c.name]), c.role ? el("span", { class: "pd-role", text: c.role }) : null]);
+      }));
+    } else {
+      people = el("div", {}, [
+        el("ol", { class: "pd-authors" }, (p.authors || []).map(function (a) { return el("li", {}, [authorList([a])]); })),
+        el("p", { class: "pd-note", text: "Each author's contribution will be added here." })
+      ]);
+    }
+    var links = (p.links || []).map(function (l) { var u = safeUrl(l && l.url); return u ? el("a", { class: "btn btn-line btn-sm", href: u, target: "_blank", rel: "noopener" }, [l.label || "Link", chev()]) : null; }).filter(Boolean);
+    projDialog.appendChild(el("div", { class: "pd" }, [
+      src ? el("img", { class: "pd-img", src: src, alt: "" }) : null,
+      el("div", { class: "pd-body" }, [
+        el("p", { class: "ptile-meta" }, [el("span", { class: "ptile-num", text: "Project " + (i < 9 ? "0" : "") + (i + 1) }), p.status ? el("span", { class: "status", text: p.status }) : null]),
+        richText(el("h2", { id: "pd-title" }), p.title),
+        p.venue ? el("p", { class: "pd-venue", text: p.venue }) : null,
+        el("h3", { class: "pd-h", text: "Overview" }),
+        el("div", { class: "pd-text" }, paras(p.overview || p.description).map(function (t) { return richText(el("p"), t); })),
+        el("h3", { class: "pd-h", text: contrib.length ? "Author contributions" : "Authors" }),
+        people,
+        links.length ? el("div", { class: "pub-actions" }, links) : null
+      ])
+    ]));
+    projDialog.appendChild(close);
+    if (typeof projDialog.showModal === "function") { projDialog.showModal(); } else { projDialog.setAttribute("open", ""); }
   }
   function pillar(a, i) {
     return el("a", { class: "pillar", href: "ongoing.html", "data-reveal": "" }, [
@@ -614,7 +669,7 @@
 
     var ho = $("#home-ongoing");
     if (!ongoing.length) { ho.appendChild(el("p", { class: "empty", text: "Ongoing research will be listed here soon." })); }
-    ongoing.slice(0, 2).forEach(function (p) { ho.appendChild(projectCard(p)); });
+    ongoing.slice(0, 3).forEach(function (p, i) { ho.appendChild(projectCard(p, i)); });
 
     var hp = $("#home-people");
     [supervisor].concat(current).forEach(function (m) { hp.appendChild(personCard(m)); });
@@ -634,7 +689,7 @@
     if (!areas2.length) { $("#focus").hidden = true; }
     var pr = $("#projects");
     if (!ongoing.length) { pr.appendChild(el("p", { class: "empty", text: "Ongoing research will be listed here soon." })); }
-    ongoing.forEach(function (p) { pr.appendChild(projectCard(p)); });
+    ongoing.forEach(function (p, i) { pr.appendChild(projectCard(p, i)); });
   }
 
   if (page === "publications") {
