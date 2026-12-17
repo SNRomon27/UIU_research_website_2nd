@@ -138,29 +138,28 @@
     });
     return row;
   }
-  // Small animated line icons for the focus areas: battery level, pulse, stacked supply rails.
+  // Small animated line icons for the focus areas: a transistor (devices), an amplifier (analog ICs), a drop on a sensor (biosensors).
   function focusIcon(i) {
     var svg = svgEl("svg", { class: "pillar-icon", viewBox: "0 0 64 40", fill: "none", stroke: "currentColor", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
     var kind = i % 3;
     if (kind === 0) {
-      svg.appendChild(svgEl("rect", { x: "4", y: "8", width: "48", height: "24", rx: "4" }));
-      svg.appendChild(svgEl("path", { d: "M56 16v8" }));
-      [10, 22, 34].forEach(function (x, k) {
-        var r = svgEl("rect", { x: String(x), y: "13", width: "8", height: "14", rx: "1.5", fill: "currentColor", stroke: "none", class: "anim-fill" });
-        r.style.animationDelay = (k * 0.25) + "s";
-        svg.appendChild(r);
-      });
+      svg.appendChild(svgEl("rect", { x: "4", y: "24", width: "56", height: "12", rx: "2" }));
+      svg.appendChild(svgEl("rect", { x: "8", y: "16", width: "12", height: "8", rx: "1.5" }));
+      svg.appendChild(svgEl("rect", { x: "44", y: "16", width: "12", height: "8", rx: "1.5" }));
+      svg.appendChild(svgEl("rect", { x: "24", y: "6", width: "16", height: "7", rx: "1.5", fill: "currentColor", stroke: "none", class: "anim-blink" }));
+      svg.appendChild(svgEl("path", { d: "M32 13v6M20 21h24", class: "anim-dash" }));
     } else if (kind === 1) {
-      svg.appendChild(svgEl("path", { d: "M2 22h14l5-12 7 22 6-16 4 6h24", class: "anim-dash" }));
+      svg.appendChild(svgEl("path", { d: "M14 6v28l24-14z" }));
+      svg.appendChild(svgEl("path", { d: "M3 13h11M3 27h11" }));
+      svg.appendChild(svgEl("path", { d: "M38 20h5l3-9 4 16 3-7h9", class: "anim-dash" }));
     } else {
-      svg.appendChild(svgEl("path", { d: "M8 6h48M8 34h48" }));
-      [18, 46].forEach(function (x, k) {
-        svg.appendChild(svgEl("path", { d: "M" + x + " 6v6M" + x + " 28v6" }));
-        var a = svgEl("rect", { x: String(x - 6), y: "12", width: "12", height: "6", rx: "1.5", class: "anim-blink" });
-        var b = svgEl("rect", { x: String(x - 6), y: "22", width: "12", height: "6", rx: "1.5", class: "anim-blink" });
-        a.style.animationDelay = (k * 0.4) + "s"; b.style.animationDelay = (k * 0.4 + 0.6) + "s";
-        svg.appendChild(a); svg.appendChild(b);
+      svg.appendChild(svgEl("path", { d: "M18 3c0 0-11 12-11 19a11 11 0 0 0 22 0C29 15 18 3 18 3z" }));
+      [[14, 22, 0], [21, 26, 0.4], [19, 17, 0.8]].forEach(function (c) {
+        var dot = svgEl("circle", { cx: String(c[0]), cy: String(c[1]), r: "2", fill: "currentColor", stroke: "none", class: "anim-blink" });
+        dot.style.animationDelay = c[2] + "s"; svg.appendChild(dot);
       });
+      svg.appendChild(svgEl("path", { d: "M34 36h28" }));
+      svg.appendChild(svgEl("path", { d: "M36 26h6l3-8 4 14 3-6h8", class: "anim-dash" }));
     }
     return svg;
   }
@@ -354,32 +353,100 @@
     }
     animations.push(api);
   }
-  // Hero: several signal waves drifting across, with sample points riding the main wave.
-  function drawWaves(ctx, w, h, t) {
-    var waves = [
-      { a: 0.10, k: 1.6, s: 0.35, y: 0.62, c: "rgba(245,103,38,0.85)", lw: 2 },
-      { a: 0.07, k: 2.4, s: -0.25, y: 0.66, c: "rgba(243,178,78,0.55)", lw: 1.5 },
-      { a: 0.05, k: 3.6, s: 0.5, y: 0.70, c: "rgba(245,103,38,0.35)", lw: 1.2 },
-      { a: 0.13, k: 0.9, s: 0.15, y: 0.58, c: "rgba(246,240,233,0.18)", lw: 1 }
-    ];
-    var base = Math.min(h, 700);
-    waves.forEach(function (wv) {
-      ctx.beginPath();
-      for (var x = 0; x <= w + 8; x += 8) {
-        var u = x / w, env = 0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, u * 1.1));
-        var y = h * wv.y + Math.sin(u * Math.PI * 2 * wv.k + t * wv.s * 2) * base * wv.a * env;
-        if (x === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
+  // Hero: a chip with circuit traces; signal pulses travel along the traces into the chip,
+  // a nod to devices (the die), analog ICs (the traces) and sensors (signals coming in).
+  var circuitLayout = null;
+  function buildCircuit(w, h) {
+    var seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var narrow = w < 1000;   // below this the headline needs the full width, so the drawing is dimmed behind it
+    var s = Math.max(110, Math.min(230, Math.min(w, h) * (narrow ? 0.34 : 0.3)));
+    var cx = narrow ? w * 0.84 : w * 0.8, cy = narrow ? h * 0.3 : h * 0.4, half = s / 2;
+    var minX = narrow ? 0 : w * 0.6;   // keep the traces out from under the headline on wide screens
+    var traces = [];
+    [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
+      for (var i = 0; i < 6; i++) {
+        var off = (i - 2.5) / 2.5 * half * 0.72;
+        var x = cx + d[0] * half + (d[0] ? 0 : off), y = cy + d[1] * half + (d[1] ? 0 : off);
+        var pts = [[x, y]];
+        var l1 = 14 + rnd() * 50;
+        x += d[0] * l1; y += d[1] * l1; pts.push([x, y]);
+        var side = (off >= 0 ? 1 : -1), l2 = 20 + rnd() * 90;   // fan out, away from the chip's middle
+        if (d[0]) { y += side * l2; } else { x += side * l2; }
+        pts.push([x, y]);
+        var l3 = 60 + rnd() * 340;
+        x += d[0] * l3; y += d[1] * l3;
+        if (x < minX) { x = minX; }
+        pts.push([x, y]);
+        var len = 0, cum = [0];
+        for (var k = 1; k < pts.length; k++) { len += Math.abs(pts[k][0] - pts[k - 1][0]) + Math.abs(pts[k][1] - pts[k - 1][1]); cum.push(len); }
+        traces.push({ pts: pts, cum: cum, len: len, speed: 0.10 + rnd() * 0.14, phase: rnd() * 3, out: rnd() < 0.25 });
       }
-      ctx.strokeStyle = wv.c; ctx.lineWidth = wv.lw; ctx.stroke();
     });
-    var m = waves[0];
-    for (var j = 0; j < 14; j++) {
-      var u2 = ((j / 14) + t * 0.025) % 1, x2 = u2 * w;
-      var env2 = 0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, u2 * 1.1));
-      var y2 = h * m.y + Math.sin(u2 * Math.PI * 2 * m.k + t * m.s * 2) * base * m.a * env2;
-      ctx.beginPath(); ctx.arc(x2, y2, 3, 0, Math.PI * 2); ctx.fillStyle = "#F3B24E"; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2, h * m.y); ctx.strokeStyle = "rgba(243,178,78,0.25)"; ctx.lineWidth = 1; ctx.stroke();
+    return { w: w, h: h, cx: cx, cy: cy, s: s, half: half, traces: traces, dim: narrow ? 0.3 : 1 };
+  }
+  function pointOn(tr, dist) {
+    for (var k = 1; k < tr.pts.length; k++) {
+      if (dist <= tr.cum[k]) {
+        var a = tr.pts[k - 1], b = tr.pts[k], f = (dist - tr.cum[k - 1]) / ((tr.cum[k] - tr.cum[k - 1]) || 1);
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      }
     }
+    return tr.pts[tr.pts.length - 1];
+  }
+  function drawCircuit(ctx, w, h, t) {
+    if (!circuitLayout || circuitLayout.w !== w || circuitLayout.h !== h) { circuitLayout = buildCircuit(w, h); }
+    var L = circuitLayout, dim = L.dim;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    // traces and their end pads
+    L.traces.forEach(function (tr) {
+      ctx.beginPath();
+      tr.pts.forEach(function (p, k) { if (k) { ctx.lineTo(p[0], p[1]); } else { ctx.moveTo(p[0], p[1]); } });
+      ctx.strokeStyle = "rgba(246,240,233," + (0.13 * dim) + ")"; ctx.lineWidth = 1.2; ctx.stroke();
+      var e = tr.pts[tr.pts.length - 1];
+      ctx.beginPath(); ctx.arc(e[0], e[1], 3, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(245,103,38," + (0.45 * dim) + ")"; ctx.stroke();
+    });
+    // pulses: travel along a trace (mostly into the chip), then rest for a moment
+    L.traces.forEach(function (tr) {
+      var cyc = (t * tr.speed + tr.phase) % 1.5;
+      if (cyc > 1) { return; }
+      var u = tr.out ? cyc : 1 - cyc;
+      for (var j = 0; j < 5; j++) {
+        var uj = u + (tr.out ? -1 : 1) * j * 0.012;
+        if (uj < 0 || uj > 1) { continue; }
+        var p = pointOn(tr, uj * tr.len), a = (1 - j / 5) * dim;
+        ctx.beginPath(); ctx.arc(p[0], p[1], j ? 2 : 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(245,103,38," + a + ")"; ctx.fill();
+      }
+      var p0 = pointOn(tr, u * tr.len);
+      ctx.beginPath(); ctx.arc(p0[0], p0[1], 7, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(245,103,38," + (0.16 * dim) + ")"; ctx.fill();
+    });
+    // the chip: package, pins, die with a grid, softly glowing core
+    var x0 = L.cx - L.half, y0 = L.cy - L.half, s = L.s, r = 10;
+    ctx.save(); ctx.globalAlpha = dim;
+    ctx.beginPath();
+    ctx.moveTo(x0 + r, y0); ctx.arcTo(x0 + s, y0, x0 + s, y0 + s, r); ctx.arcTo(x0 + s, y0 + s, x0, y0 + s, r);
+    ctx.arcTo(x0, y0 + s, x0, y0, r); ctx.arcTo(x0, y0, x0 + s, y0, r); ctx.closePath();
+    ctx.fillStyle = "#171412"; ctx.fill();
+    ctx.strokeStyle = "rgba(245,103,38,0.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+    var d = s * 0.22, ds = s - 2 * d;
+    var glow = 0.16 + 0.1 * Math.sin(t * 1.6);
+    var g = ctx.createRadialGradient(L.cx, L.cy, 0, L.cx, L.cy, s * 0.6);
+    g.addColorStop(0, "rgba(245,103,38," + glow + ")"); g.addColorStop(1, "rgba(245,103,38,0)");
+    ctx.fillStyle = g; ctx.fillRect(x0, y0, s, s);
+    ctx.strokeStyle = "rgba(246,240,233,0.10)"; ctx.lineWidth = 1;
+    for (var q = 1; q < 4; q++) {
+      ctx.beginPath(); ctx.moveTo(x0 + d + ds * q / 4, y0 + d); ctx.lineTo(x0 + d + ds * q / 4, y0 + d + ds); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x0 + d, y0 + d + ds * q / 4); ctx.lineTo(x0 + d + ds, y0 + d + ds * q / 4); ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(243,178,78,0.6)"; ctx.strokeRect(x0 + d, y0 + d, ds, ds);
+    ctx.fillStyle = "rgba(246,240,233,0.9)";
+    ctx.font = "800 " + Math.round(s * 0.13) + "px 'Plus Jakarta Sans', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("SDAB", L.cx, L.cy);
+    ctx.restore();
   }
   // About: an oscilloscope screen with a sine trace and a heartbeat-like pulse trace.
   function drawScope(ctx, w, h, t) {
@@ -408,8 +475,8 @@
   /* =====================================================================
      Shared: brand, title, menus, footer
      ===================================================================== */
-  $("#brand-name").textContent = G.name || "Research Group";
-  var titles = { home: (G.name || "Research Group") + " | " + pi.university, ongoing: "Ongoing Research | " + G.name, publications: "Publications | " + G.name, team: "Team | " + G.name };
+  $("#brand-name").textContent = G.name || "SDAB Lab";
+  var titles = { home: (G.name || "SDAB Lab") + " | " + pi.university, ongoing: "Ongoing Research | " + G.name, publications: "Publications | " + G.name, team: "Team | " + G.name };
   document.title = titles[page] || G.name;
   if ($("#u-where")) { $("#u-where").textContent = pi.department + " \u00b7 " + pi.university; }
 
@@ -421,7 +488,7 @@
     if (e.key === "Escape") { sub.classList.remove("open"); subBtn.setAttribute("aria-expanded", "false"); nav.classList.remove("open"); navBtn.setAttribute("aria-expanded", "false"); }
   });
 
-  $("#f-name").textContent = G.name || "Research Group";
+  $("#f-name").textContent = G.name || "SDAB Lab";
   $("#f-where").textContent = pi.department + ", " + pi.university + ", Dhaka, Bangladesh.";
   if (pi.email) { var fm = $("#f-mail"); fm.textContent = pi.email; fm.setAttribute("href", "mailto:" + pi.email); } else { $("#f-mail").hidden = true; }
   $("#f-sup").textContent = pi.name;
@@ -450,7 +517,7 @@
     });
     cr.hidden = false;
   }
-  $("#f-copy").textContent = "\u00a9 " + new Date().getFullYear() + " " + (G.name || "Research Group") + " \u00b7 " + pi.university + (D.lastUpdated ? " \u00b7 Last updated " + formatDate(D.lastUpdated) : "");
+  $("#f-copy").textContent = "\u00a9 " + new Date().getFullYear() + " " + (G.name || "SDAB Lab") + " \u00b7 " + pi.university + (D.lastUpdated ? " \u00b7 Last updated " + formatDate(D.lastUpdated) : "");
 
   /* =====================================================================
      Pages
@@ -637,7 +704,7 @@
   }
 
   /* ---------- Hero / page-hero waves ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll("[data-waves]"), function (c) { animateCanvas(c, drawWaves); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-circuit]"), function (c) { animateCanvas(c, drawCircuit); });
 
   /* ---------- Reveal on scroll ---------- */
   var revealIO = ("IntersectionObserver" in window && !reduced) ? new IntersectionObserver(function (es) {

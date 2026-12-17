@@ -1,6 +1,6 @@
-# UIU EEE Research Group Website (second design)
+# SDAB Lab Website (second design)
 
-A second, separate design of the research group website of the Department of Electrical and Electronic Engineering, United International University. It uses the same content as the first website (`SNRomon27/UIU_EEE_Reseach_Website`): the same papers, people, photos and text.
+A second, separate design of the website of the Semiconductor Devices, Analog IC and Biosensors Lab (SDAB), Department of Electrical and Electronic Engineering, United International University. It uses the same content as the first website (`SNRomon27/UIU_EEE_Reseach_Website`): the same papers, people, photos and text.
 
 The layout takes ideas from a modern university research-laboratory website: a dark hero with animated signal waves, headlines that mix light and bold words, a dark focus section with numbered pillars, publication tiles, a people grid with filters and search, and a dark footer. No code, text, images, logos or names from that website are used. The colours (warm near-black, cream and UIU orange), the typeface (Plus Jakarta Sans), the animations and all content are this group's own.
 

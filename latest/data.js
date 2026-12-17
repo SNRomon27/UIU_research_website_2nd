@@ -46,44 +46,45 @@ window.SITE = {
   //  1. GROUP  (title area at the top of the page; rarely changes)
   // ========================================================================
   group: {
-    name: "Research Group",   // change when the group name is decided, e.g. "Semiconductor Devices Research Group"
-    tagline: "Ongoing and published research from the Department of Electrical and Electronic Engineering, UIU.",
+    name: "SDAB Lab",   // short name: menu bar, browser tab and footer
+    fullName: "Semiconductor Devices, Analog IC and Biosensors Lab",
+    tagline: "Semiconductor Devices, Analog IC and Biosensors Lab (SDAB), Department of Electrical and Electronic Engineering, UIU.",
     interests: [
       // "Topic one",
       // "Topic two"
     ],
     // ---- Home page hero. Words between ** ** are shown in bold, e.g. "Designing **low-power** circuits" ----
-    heroTitle: "Designing **low-power** analog circuits for **wearable** electronics",
-    heroText: "**Low-voltage, low-power** analog circuit design for **wearable** front-end applications.",
+    heroTitle: "**Semiconductor Devices**, **Analog IC** and **Biosensors** Lab (SDAB)",
+    heroText: "From **nanoscale devices** to **low-power analog circuits** and **sensors** for wearable and point-of-care electronics.",
 
-    // ---- Home page: "Research focus" statement (dark section). ** ** = bold ----
-    focusStatement: "Our research centres on **low-voltage**, **low-power** analog circuit design.",
+    // ---- Home page: "Research focus" statement. ** ** = bold ----
+    focusStatement: "Our research spans **semiconductor devices**, **analog ICs** and **biosensors**.",
 
     // ---- Home page: background picture behind the hero banner (a file inside "images") ----
-    heroImage: "chip-design.svg",
+    heroImage: "",   // empty: the animated chip drawing is used instead. Put a file name here to show a picture behind it.
 
     // ---- Home page: hero slider (3 slides work best). title "" = use the group name. ----
     heroSlides: [
       { intro: "welcome to", title: "", text: "Department of Electrical and Electronic Engineering, United International University", button: "Learn more", link: "#about" },
-      { intro: "our research", title: "Low-power analog circuits", text: "Low-voltage, low-power analog circuit design for wearable front-end applications.", button: "Explore research", link: "ongoing.html" },
+      { intro: "our research", title: "Devices, analog ICs and biosensors", text: "Semiconductor devices, low-power analog circuits and sensors for wearable and point-of-care electronics.", button: "Explore research", link: "ongoing.html" },
       { intro: "meet our", title: "Research team", text: "The supervisor and members of the group.", button: "Meet the team", link: "team.html" }
     ],
 
     // ---- Home page: About section ----
-    aboutHeadline: "Designing low-power analog circuits for wearable electronics",
+    aboutHeadline: "Semiconductor Devices, Analog IC and Biosensors Lab (SDAB)",
     about: [
-      "We are a research group in the Department of Electrical and Electronic Engineering at United International University. Our work focuses on low-voltage, low-power circuit design, with an emphasis on analog front-end circuits for wearable applications.",
+      "The Semiconductor Devices, Analog IC and Biosensors Lab (SDAB) is a research group in the Department of Electrical and Electronic Engineering at United International University. Our work spans semiconductor devices and device-based sensors, low-voltage, low-power analog and RF circuits, and front-end circuits for wearable and biomedical applications.",
       "Our members work together on circuit design and analysis, from the first idea and simulation through to writing up the results for publication.",
       "Explore our ongoing research, meet our team members, and read our publications on this website."
     ],
 
     // ---- Home page: "Our Research" section ----
-    researchIntro: "Our research centres on low-voltage, low-power analog circuit design. The main topics are:",
+    researchIntro: "Our research spans semiconductor devices, analog integrated circuits and biosensors. The main topics are:",
     // Cards link to the Ongoing Research page. "image" is optional: a file name inside the "images" folder.
     areas: [
-      { title: "Low-Power Analog Circuits", text: "Designing analog building blocks that operate at very low supply voltage and power.", image: "area-low-power.svg" },
-      { title: "Wearable Front-Ends", text: "Circuits that acquire and condition signals for compact, battery-powered wearable devices.", image: "area-wearable.svg" },
-      { title: "Low-Voltage Circuit Design", text: "Techniques such as current reuse that keep performance up while supply voltage goes down.", image: "area-low-voltage.svg" }
+      { title: "Semiconductor Devices", text: "Modelling and design of nanoscale devices, such as tunnel FETs, and of new materials for electronics and energy storage.", image: "area-low-voltage.svg" },
+      { title: "Analog and RF ICs", text: "Low-voltage, low-power building blocks such as amplifiers (OTAs) and low-noise amplifiers (LNAs) for wearable and wireless systems.", image: "area-low-power.svg" },
+      { title: "Biosensors", text: "Device-based sensors and analog front-ends that read biological and chemical signals for point-of-care and biomedical use.", image: "area-wearable.svg" }
     ],
 
     // ---- Home page: "Affiliations" (logos are optional: a file name inside "images") ----
@@ -94,8 +95,8 @@ window.SITE = {
 
     // ---- Home page: "Join the group" box next to the contact details ----
     join: {
-      title: "Join the Group",
-      text: "We welcome motivated students and researchers who are interested in low-power circuit design. If you would like to join, please get in touch with the supervisor.",
+      title: "Join SDAB",
+      text: "We welcome motivated students and researchers who are interested in semiconductor devices, analog IC design or biosensors. If you would like to join, please get in touch with the supervisor.",
       button: "Get in touch"
     },
 
@@ -114,7 +115,7 @@ window.SITE = {
     publicationsPerLoad: 3,
 
     // ---- Team page banner ----
-    teamSubtitle: "Researchers working on low-power analog circuit design.",
+    teamSubtitle: "Researchers working on semiconductor devices, analog ICs and biosensors.",
     teamBanner: "team-banner.svg",   // picture behind "Meet the team": a file inside "images". Replace with a real team photo, e.g. "team.jpg"
 
     // Optional, off for now:
@@ -135,7 +136,7 @@ window.SITE = {
     // bio can be one string or a list of paragraphs (like the Team page of a lab website).
     // Biography written from his UIU faculty profile (https://eee.uiu.ac.bd/faculty/iqbal/). Personal phone number deliberately not included.
     bio: [
-      "Dr. Md. Iqbal Bahar Chowdhury is a Professor in the Department of Electrical and Electronic Engineering at United International University (UIU), Dhaka, and the supervisor of this research group. He received his B.Sc. Engg. (1996), M.Sc. Engg. (2000) and Ph.D. (2011) in Electrical and Electronic Engineering from the Bangladesh University of Engineering and Technology (BUET), Dhaka.",
+      "Dr. Md. Iqbal Bahar Chowdhury is a Professor in the Department of Electrical and Electronic Engineering at United International University (UIU), Dhaka, and the supervisor of the Semiconductor Devices, Analog IC and Biosensors Lab (SDAB). He received his B.Sc. Engg. (1996), M.Sc. Engg. (2000) and Ph.D. (2011) in Electrical and Electronic Engineering from the Bangladesh University of Engineering and Technology (BUET), Dhaka.",
       "He began his academic career in 1999 as a Lecturer at Ahsanullah University of Science and Technology, then taught at the University of Asia Pacific, Dhaka, where he became an Assistant Professor and also served as Head of the Department of Computer Science and Engineering, before joining the Department of Electrical and Electronic Engineering at UIU in 2013.",
       "His publications cover semiconductor device modeling, including solar cells, bipolar and heterojunction transistors and MOSFETs. Recent work with his group spans low-voltage analog and RF circuit design and nanoscale device-based sensors. He has served as a reviewer for IEEE Transactions on Electron Devices, the International Journal of Integrated Electronics, the Journal of Institute Engineers, Bangladesh, and international conferences such as ICDRET."
     ],
