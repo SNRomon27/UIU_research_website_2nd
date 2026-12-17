@@ -404,6 +404,15 @@ a.icon:hover { background: var(--orange); color: #111; }
 
 /* ---------- 11. Footer ---------- */
 .site-footer { background: var(--night); color: var(--on-dark); border-top: 3px solid var(--orange); padding-top: 64px; font-size: 0.93rem; }
+/* Lab card at the top of the footer (built in script.js from group.name, fullName and areas) */
+.lab-card { text-align: center; padding-bottom: 36px; margin-bottom: 44px; border-bottom: 1px solid var(--line-dark); }
+.lab-card-name { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--on-dark); }
+.lab-card-full { margin-top: 6px; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); font-weight: 600; color: var(--on-dark); }
+.lab-card-h { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line-dark); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); }
+.lab-card-areas { list-style: none; margin: 18px auto 0; padding: 0; max-width: 760px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; text-align: left; }
+.lab-card-areas li { display: flex; align-items: center; gap: 10px; color: var(--on-dark-muted); font-size: 0.95rem; }
+.lab-card-ic { width: 18px; height: 18px; flex: none; color: var(--orange); }
+@media (max-width: 640px) { .lab-card-areas { grid-template-columns: minmax(0, 1fr); } }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 36px; padding-bottom: 44px; }
 .footer-brand .brand { margin-bottom: 18px; }
 .footer-brand p { color: var(--on-dark-muted); max-width: 26em; }

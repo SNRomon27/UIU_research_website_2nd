@@ -149,20 +149,42 @@
     });
     return row;
   }
-  // Small animated line icons for the focus areas: a transistor (devices), an amplifier (analog ICs), a drop on a sensor (biosensors).
-  function focusIcon(i) {
+  // Small animated line icons for the focus areas, chosen from the area's title:
+  // transistor (devices), amplifier (analog), logic pulses (digital), antenna (RF), drop on a sensor (biomedical).
+  function areaKind(title, i) {
+    var t = String(title || "");
+    if (/device/i.test(t)) { return "device"; }
+    if (/digital/i.test(t)) { return "digital"; }
+    if (/\bRF\b|microwave/i.test(t)) { return "rf"; }
+    if (/bio|sensor/i.test(t)) { return "bio"; }
+    if (/analog|mixed/i.test(t)) { return "analog"; }
+    return ["analog", "device", "bio"][i % 3];
+  }
+  function focusIcon(i, title) {
     var svg = svgEl("svg", { class: "pillar-icon", viewBox: "0 0 64 40", fill: "none", stroke: "currentColor", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
-    var kind = i % 3;
-    if (kind === 0) {
+    var kind = areaKind(title, i);
+    if (kind === "device") {
       svg.appendChild(svgEl("rect", { x: "4", y: "24", width: "56", height: "12", rx: "2" }));
       svg.appendChild(svgEl("rect", { x: "8", y: "16", width: "12", height: "8", rx: "1.5" }));
       svg.appendChild(svgEl("rect", { x: "44", y: "16", width: "12", height: "8", rx: "1.5" }));
       svg.appendChild(svgEl("rect", { x: "24", y: "6", width: "16", height: "7", rx: "1.5", fill: "currentColor", stroke: "none", class: "anim-blink" }));
       svg.appendChild(svgEl("path", { d: "M32 13v6M20 21h24", class: "anim-dash" }));
-    } else if (kind === 1) {
+    } else if (kind === "analog") {
       svg.appendChild(svgEl("path", { d: "M14 6v28l24-14z" }));
       svg.appendChild(svgEl("path", { d: "M3 13h11M3 27h11" }));
       svg.appendChild(svgEl("path", { d: "M38 20h5l3-9 4 16 3-7h9", class: "anim-dash" }));
+    } else if (kind === "digital") {
+      svg.appendChild(svgEl("path", { d: "M4 30h8V10h12v20h8V10h12v20h8V10h6", class: "anim-dash" }));
+      [12, 32, 52].forEach(function (x, k) {
+        var d = svgEl("circle", { cx: String(x + 6), cy: "36", r: "2", fill: "currentColor", stroke: "none", class: "anim-blink" });
+        d.style.animationDelay = (k * 0.3) + "s"; svg.appendChild(d);
+      });
+    } else if (kind === "rf") {
+      svg.appendChild(svgEl("path", { d: "M32 18v20M24 38h16M32 18l-6-10M32 18l6-10" }));
+      [[10, 0], [16, 0.35], [22, 0.7]].forEach(function (r) {
+        var a = svgEl("path", { d: "M" + (32 - r[0]) + " " + (18 - r[0] * 0.6) + "a" + r[0] + " " + r[0] + " 0 0 1 " + (2 * r[0]) + " 0", class: "anim-blink" });
+        a.style.animationDelay = r[1] + "s"; svg.appendChild(a);
+      });
     } else {
       svg.appendChild(svgEl("path", { d: "M18 3c0 0-11 12-11 19a11 11 0 0 0 22 0C29 15 18 3 18 3z" }));
       [[14, 22, 0], [21, 26, 0.4], [19, 17, 0.8]].forEach(function (c) {
@@ -329,7 +351,7 @@
   }
   function pillar(a, i) {
     return el("a", { class: "pillar", href: "ongoing.html", "data-reveal": "" }, [
-      focusIcon(i),
+      focusIcon(i, a.title),
       el("span", { class: "pillar-num", text: (i < 9 ? "0" : "") + (i + 1) }),
       el("h3", { text: a.title }),
       a.text ? el("p", { text: a.text }) : null
@@ -505,7 +527,7 @@
     ctx.fillStyle = "rgba(246,240,233,0.9)";
     ctx.font = "800 " + Math.round(s * 0.13) + "px 'Plus Jakarta Sans', sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("SDAB", L.cx, L.cy);
+    ctx.fillText(String(G.name || "SDIC Lab").replace(/\s*Lab(oratory)?$/i, ""), L.cx, L.cy);
     ctx.restore();
   }
   // About: three oscilloscope channels (sine, heartbeat-like pulse, clock) drawn straight on the section's
@@ -573,8 +595,8 @@
   /* =====================================================================
      Shared: brand, title, menus, footer
      ===================================================================== */
-  $("#brand-name").textContent = G.name || "SDAB Lab";
-  var titles = { home: (G.name || "SDAB Lab") + " | " + pi.university, ongoing: "Ongoing Research | " + G.name, publications: "Publications | " + G.name, team: "Team | " + G.name };
+  $("#brand-name").textContent = G.name || "SDIC Lab";
+  var titles = { home: (G.name || "SDIC Lab") + " | " + pi.university, ongoing: "Ongoing Research | " + G.name, publications: "Publications | " + G.name, team: "Team | " + G.name };
   document.title = titles[page] || G.name;
   if ($("#u-where")) { $("#u-where").textContent = pi.department + " \u00b7 " + pi.university; }
 
@@ -586,7 +608,26 @@
     if (e.key === "Escape") { sub.classList.remove("open"); subBtn.setAttribute("aria-expanded", "false"); nav.classList.remove("open"); navBtn.setAttribute("aria-expanded", "false"); }
   });
 
-  $("#f-name").textContent = G.name || "SDAB Lab";
+  $("#f-name").textContent = G.name || "SDIC Lab";
+  // Lab card at the top of the footer: short name, full name and the research areas with small chip icons.
+  (function () {
+    var host = document.querySelector(".site-footer .container");
+    var areasF = (G.areas || []).filter(visible);
+    if (!host || !G.fullName) { return; }
+    function chipIcon() {
+      var svg = svgEl("svg", { class: "lab-card-ic", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "aria-hidden": "true" });
+      svg.appendChild(svgEl("rect", { x: "6", y: "6", width: "12", height: "12", rx: "2" }));
+      svg.appendChild(svgEl("rect", { x: "9.5", y: "9.5", width: "5", height: "5", rx: "1" }));
+      svg.appendChild(svgEl("path", { d: "M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" }));
+      return svg;
+    }
+    host.insertBefore(el("div", { class: "lab-card" }, [
+      el("p", { class: "lab-card-name", text: G.name }),
+      el("p", { class: "lab-card-full", text: G.fullName }),
+      areasF.length ? el("p", { class: "lab-card-h", text: "Research areas" }) : null,
+      areasF.length ? el("ul", { class: "lab-card-areas" }, areasF.map(function (a) { return el("li", {}, [chipIcon(), a.title]); })) : null
+    ]), host.firstChild);
+  })();
   $("#f-where").textContent = pi.department + ", " + pi.university + ", Dhaka, Bangladesh.";
   if (pi.email) { var fm = $("#f-mail"); fm.textContent = pi.email; fm.setAttribute("href", "mailto:" + pi.email); } else { $("#f-mail").hidden = true; }
   $("#f-sup").textContent = pi.name;
@@ -615,7 +656,7 @@
     });
     cr.hidden = false;
   }
-  $("#f-copy").textContent = "\u00a9 " + new Date().getFullYear() + " " + (G.name || "SDAB Lab") + " \u00b7 " + pi.university + (D.lastUpdated ? " \u00b7 Last updated " + formatDate(D.lastUpdated) : "");
+  $("#f-copy").textContent = "\u00a9 " + new Date().getFullYear() + " " + (G.name || "SDIC Lab") + " \u00b7 " + pi.university + (D.lastUpdated ? " \u00b7 Last updated " + formatDate(D.lastUpdated) : "");
 
   /* =====================================================================
      Pages

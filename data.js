@@ -46,19 +46,19 @@ window.SITE = {
   //  1. GROUP  (title area at the top of the page; rarely changes)
   // ========================================================================
   group: {
-    name: "SDAB Lab",   // short name: menu bar, browser tab and footer
-    fullName: "Semiconductor Devices, Analog IC and Biosensors Lab",
-    tagline: "Semiconductor Devices, Analog IC and Biosensors Lab (SDAB), Department of Electrical and Electronic Engineering, UIU.",
+    name: "SDIC Lab",   // short name: menu bar, browser tab and footer
+    fullName: "Semiconductor Devices and Integrated Circuits Laboratory",
+    tagline: "Semiconductor Devices and Integrated Circuits Laboratory (SDIC Lab), Department of Electrical and Electronic Engineering, UIU.",
     interests: [
       // "Topic one",
       // "Topic two"
     ],
     // ---- Home page hero. Words between ** ** are shown in bold, e.g. "Designing **low-power** circuits" ----
-    heroTitle: "**Semiconductor Devices**, **Analog IC** and **Biosensors** Lab (SDAB)",
-    heroText: "From **nanoscale devices** to **low-power analog circuits** and **sensors** for wearable and point-of-care electronics.",
+    heroTitle: "**Semiconductor Devices** and **Integrated Circuits** Lab (SDIC)",
+    heroText: "From **nanoscale transistors** to **analog, mixed-signal and RF circuits** and **biomedical sensors**.",
 
     // ---- Home page: "Research focus" statement. ** ** = bold ----
-    focusStatement: "Our research spans **semiconductor devices**, **analog ICs** and **biosensors**.",
+    focusStatement: "Our research spans **semiconductor devices** and **integrated circuits**, from the transistor to the chip.",
 
     // ---- Home page: background picture behind the hero banner (a file inside "images") ----
     heroImage: "",   // empty: the animated chip drawing is used instead. Put a file name here to show a picture behind it.
@@ -66,25 +66,27 @@ window.SITE = {
     // ---- Home page: hero slider (3 slides work best). title "" = use the group name. ----
     heroSlides: [
       { intro: "welcome to", title: "", text: "Department of Electrical and Electronic Engineering, United International University", button: "Learn more", link: "#about" },
-      { intro: "our research", title: "Devices, analog ICs and biosensors", text: "Semiconductor devices, low-power analog circuits and sensors for wearable and point-of-care electronics.", button: "Explore research", link: "ongoing.html" },
+      { intro: "our research", title: "Devices and integrated circuits", text: "Semiconductor devices and analog, mixed-signal, digital and RF integrated circuits.", button: "Explore research", link: "ongoing.html" },
       { intro: "meet our", title: "Research team", text: "The supervisor and members of the group.", button: "Meet the team", link: "team.html" }
     ],
 
     // ---- Home page: About section ----
-    aboutHeadline: "Semiconductor Devices, Analog IC and Biosensors Lab (SDAB)",
+    aboutHeadline: "Semiconductor Devices and Integrated Circuits Laboratory (SDIC Lab)",
     about: [
-      "SDAB is a research group in the Department of Electrical and Electronic Engineering at United International University. Our work spans semiconductor devices and device-based sensors, low-voltage, low-power analog and RF circuits, and front-end circuits for wearable and biomedical applications.",
+      "SDIC Lab is a research group in the Department of Electrical and Electronic Engineering at United International University. Our work spans nanoscale semiconductor devices, analog, mixed-signal, digital and RF integrated circuits, and front-end circuits for biomedical sensors and biosensors.",
       "Our members work together on circuit design and analysis, from the first idea and simulation through to writing up the results for publication.",
       "Explore our ongoing research, meet our team members, and read our publications on this website."
     ],
 
     // ---- Home page: "Our Research" section ----
-    researchIntro: "Our research spans semiconductor devices, analog integrated circuits and biosensors. The main topics are:",
+    researchIntro: "Our research spans semiconductor devices and integrated circuits. The main topics are:",
     // Cards link to the Ongoing Research page. "image" is optional: a file name inside the "images" folder.
     areas: [
-      { title: "Semiconductor Devices", text: "Modelling and design of nanoscale devices, such as tunnel FETs, and of new materials for electronics and energy storage.", image: "area-low-voltage.svg" },
-      { title: "Analog and RF ICs", text: "Low-voltage, low-power building blocks such as amplifiers (OTAs) and low-noise amplifiers (LNAs) for wearable and wireless systems.", image: "area-low-power.svg" },
-      { title: "Biosensors", text: "Device-based sensors and analog front-ends that read biological and chemical signals for point-of-care and biomedical use.", image: "area-wearable.svg" }
+      { title: "Analog & Mixed-Signal IC Design", text: "Low-voltage, low-power amplifiers and front-ends, such as OTAs, chopper and CDS circuits, that connect real-world signals to electronics." },
+      { title: "Digital IC Design", text: "Logic and switching behaviour, from comparing new transistors as digital switches to digital building blocks." },
+      { title: "RF & Microwave IC Design", text: "Radio-frequency circuits such as low-noise amplifiers (LNAs) for wideband wireless communication." },
+      { title: "Semiconductor Devices", text: "Modelling and design of nanoscale transistors, such as FinFETs, gate-all-around and tunnel FETs, and new channel materials." },
+      { title: "Biomedical Sensors & Biosensors", text: "Sensors and analog front-ends for biomedical signals, from fetal ECG monitoring to point-of-care sensing." }
     ],
 
     // ---- Home page: "Affiliations" (logos are optional: a file name inside "images") ----
@@ -95,8 +97,8 @@ window.SITE = {
 
     // ---- Home page: "Join the group" box next to the contact details ----
     join: {
-      title: "Join SDAB",
-      text: "We welcome motivated students and researchers who are interested in semiconductor devices, analog IC design or biosensors. If you would like to join, please get in touch with the supervisor.",
+      title: "Join SDIC Lab",
+      text: "We welcome motivated students and researchers who are interested in semiconductor devices or integrated circuit design. If you would like to join, please get in touch with the supervisor.",
       button: "Get in touch"
     },
 
@@ -115,7 +117,7 @@ window.SITE = {
     publicationsPerLoad: 3,
 
     // ---- Team page banner ----
-    teamSubtitle: "Researchers working on semiconductor devices, analog ICs and biosensors.",
+    teamSubtitle: "Researchers working on semiconductor devices and integrated circuits.",
     teamBanner: "team-banner.svg",   // picture behind "Meet the team": a file inside "images". Replace with a real team photo, e.g. "team.jpg"
 
     // Optional, off for now:
@@ -136,7 +138,7 @@ window.SITE = {
     // bio can be one string or a list of paragraphs (like the Team page of a lab website).
     // Biography written from his UIU faculty profile (https://eee.uiu.ac.bd/faculty/iqbal/). Personal phone number deliberately not included.
     bio: [
-      "Dr. Md. Iqbal Bahar Chowdhury is a Professor in the Department of Electrical and Electronic Engineering at United International University (UIU), Dhaka, and the supervisor of the Semiconductor Devices, Analog IC and Biosensors Lab (SDAB). He received his B.Sc. Engg. (1996), M.Sc. Engg. (2000) and Ph.D. (2011) in Electrical and Electronic Engineering from the Bangladesh University of Engineering and Technology (BUET), Dhaka.",
+      "Dr. Md. Iqbal Bahar Chowdhury is a Professor in the Department of Electrical and Electronic Engineering at United International University (UIU), Dhaka, and the supervisor of the Semiconductor Devices and Integrated Circuits Laboratory (SDIC Lab). He received his B.Sc. Engg. (1996), M.Sc. Engg. (2000) and Ph.D. (2011) in Electrical and Electronic Engineering from the Bangladesh University of Engineering and Technology (BUET), Dhaka.",
       "He began his academic career in 1999 as a Lecturer at Ahsanullah University of Science and Technology, then taught at the University of Asia Pacific, Dhaka, where he became an Assistant Professor and also served as Head of the Department of Computer Science and Engineering, before joining the Department of Electrical and Electronic Engineering at UIU in 2013.",
       "His publications cover semiconductor device modeling, including solar cells, bipolar and heterojunction transistors and MOSFETs. Recent work with his group spans low-voltage analog and RF circuit design and nanoscale device-based sensors. He has served as a reviewer for IEEE Transactions on Electron Devices, the International Journal of Integrated Electronics, the Journal of Institute Engineers, Bangladesh, and international conferences such as ICDRET."
     ],
@@ -212,7 +214,7 @@ window.SITE = {
       type: "ongoing",
       title: "A 1-V Ultra-Low-Power Recycling Current-Reuse OTA for Wearable Analog Front-End Applications",
       short: "1-V recycling current-reuse OTA",   // short name for the project index at the top of the page
-      areas: ["Analog and RF ICs"],   // focus areas (titles from group.areas), used by the filter buttons
+      areas: ["Analog & Mixed-Signal IC Design"],   // focus areas (titles from group.areas), used by the filter buttons
       status: "Writing",
       description: "An ultra-low-power amplifier (OTA) for the analog front-ends of wearable devices.",
       overview: "An operational transconductance amplifier (OTA) that runs from a 1-V supply at ultra-low power. A recycling current-reuse structure lets the same bias current do more work, which suits battery-powered wearable devices. The amplifier is intended as a building block for wearable analog front-ends.",
@@ -225,7 +227,7 @@ window.SITE = {
       type: "ongoing",
       title: "A 0.9-V Ultra-Low-Power Mixed-Signal Front-End in 45-nm CMOS for Fetal ECG Monitoring Using Maternal-Triggered Blanking",
       short: "Fetal ECG front-end",
-      areas: ["Analog and RF ICs", "Biosensors"],
+      areas: ["Analog & Mixed-Signal IC Design", "Biomedical Sensors & Biosensors"],
       status: "In progress",
       description: "A 0.9-V mixed-signal front-end that picks out the fetal heartbeat from the mother's ECG.",
       overview: "A mixed-signal front-end in 45-nm CMOS, running from a 0.9-V supply, for monitoring the fetal ECG. The mother's much stronger heartbeat is used to trigger a short blanking window, so that the weaker fetal signal can be picked out. The aim is low-power, long-term monitoring during pregnancy.",
@@ -238,7 +240,7 @@ window.SITE = {
       type: "ongoing",
       title: "A Low-Noise CDS Analog Front-End Using Subthreshold g_{m}/I_{D} Designed OTA for Sensor",
       short: "Low-noise CDS sensor front-end",
-      areas: ["Analog and RF ICs", "Biosensors"],
+      areas: ["Analog & Mixed-Signal IC Design", "Biomedical Sensors & Biosensors"],
       status: "Accepted · ICECE",
       venue: "ICECE (Accepted)",
       description: "A low-noise sensor front-end using correlated double sampling (CDS).",
@@ -252,7 +254,7 @@ window.SITE = {
       type: "ongoing",
       title: "Digital Switching and Analog Response of 16 nm MoS_{2} FinFETs Compared With 45 nm Silicon CMOS",
       short: "MoS_{2} FinFET vs silicon CMOS",
-      areas: ["Semiconductor Devices"],
+      areas: ["Semiconductor Devices", "Digital IC Design"],
       status: "In progress",
       description: "Comparing MoS_{2} FinFETs with silicon CMOS for digital and analog use.",
       overview: "A study of 16-nm FinFETs with a molybdenum disulfide (MoS_{2}) channel, compared with 45-nm silicon CMOS. The devices are looked at both as digital switches and for their analog behaviour.",
@@ -279,13 +281,9 @@ window.SITE = {
       title: "A 14 nm In_{0.53}Ga_{0.47}As Gate-All-Around FET With an Al_{2}O_{3}/HfO_{2} Stacked Gate and a Dual-κ Underlap Spacer",
       short: "14-nm InGaAs GAA FET",
       areas: ["Semiconductor Devices"],
-      status: "In progress",
-      description: "A 14-nm InGaAs gate-all-around transistor with a stacked gate and dual-κ spacers.",
-      overview: [
-        "Shrinking an In_{0.53}Ga_{0.47}As gate-all-around (GAA) FET to a 14-nm gate opens a leakage path that better electrostatics alone does not close: electrons tunnel straight through the short barrier between source and drain.",
-        "The study uses quantum-transport (mode-space NEGF) simulations of a cylindrical nanowire, 2 nm in radius, gated by 1.0 nm of Al_{2}O_{3} and 2.5 nm of HfO_{2}. Adding 3-nm undoped underlaps under a dual-κ spacer (Al_{2}O_{3} at the gate edge, SiO_{2} over the source and drain) lowers the subthreshold swing from 65.4 to 60.33 mV/dec, close to the ideal limit, with low drain-induced barrier lowering.",
-        "Comparisons with Al_{2}O_{3}-only and HfO_{2}-only gates of the same equivalent oxide thickness show what the stacked gate adds. The model is ballistic and trap-free, so the figures are best-case estimates."
-      ],
+      status: "Writing",
+      description: "Underlaps and a dual-κ spacer stop electrons tunnelling straight from source to drain in a 14-nm InGaAs GAA FET.",
+      overview: "At a 14-nm gate, electrons can tunnel straight through the short source-to-drain barrier of an In_{0.53}Ga_{0.47}As gate-all-around FET. Quantum-transport (NEGF) simulations show that 3-nm undoped underlaps under a dual-κ spacer, with an Al_{2}O_{3}/HfO_{2} gate stack, bring the subthreshold swing down from 65.4 to 60.33 mV/dec, close to the ideal limit. The model is ballistic and trap-free, so the figures are best-case estimates.",
       image: "project-ingaas-gaa.svg",
       authors: ["Sanjit Debnath Srijon", "Md. Jahidul Islam Akash", "Md. Raghib Shahiriyar Hossen Rifat", "M. Samaun Nour Romon", "Md. Towhidur Rahaman Nahid", "Md. Iqbal Bahar Chowdhury"],
       contributions: [],
@@ -296,7 +294,7 @@ window.SITE = {
       type: "ongoing",
       title: "A 45-nm CMOS Chopper-Stabilized Low-Noise Amplifier for High-Sensitivity Measurement of Low-Frequency Biomedical Signals",
       short: "Chopper-stabilized LNA",
-      areas: ["Analog and RF ICs", "Biosensors"],
+      areas: ["Analog & Mixed-Signal IC Design", "Biomedical Sensors & Biosensors"],
       status: "In progress",
       description: "A chopper-stabilized low-noise amplifier for slow, weak biomedical signals.",
       overview: "A low-noise amplifier in 45-nm CMOS for measuring weak, low-frequency biomedical signals. Chopper stabilization moves the signal away from the amplifier's offset and 1/f noise before it is amplified, then brings it back, so that very slow signals can be measured with high sensitivity.",
@@ -311,7 +309,7 @@ window.SITE = {
     //   type: "ongoing",
     //   title: "Paper title",
     //   short: "Short name",
-    //   areas: ["Analog and RF ICs"],
+    //   areas: ["Analog & Mixed-Signal IC Design"],
     //   status: "Writing",
     //   description: "One line about the topic, shown on the tile.",
     //   overview: "Two or three general lines shown by View details. No results before publication.",
