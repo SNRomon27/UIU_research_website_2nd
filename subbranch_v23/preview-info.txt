@@ -1,0 +1,3 @@
+branch=subbranch_v23
+commit=ebd962a
+time=2026-12-17T16:38:38Z

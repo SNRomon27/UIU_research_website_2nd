@@ -1,3 +1,3 @@
-branch=subbranch_v22
-commit=522ced2
-time=2026-12-17T16:33:25Z
+branch=subbranch_v23
+commit=ebd962a
+time=2026-12-17T16:38:38Z
