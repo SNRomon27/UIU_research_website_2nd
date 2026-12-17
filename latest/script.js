@@ -266,18 +266,23 @@
     li._fit = function () { fitters.forEach(function (b) { b._fit(); }); };
     return li;
   }
-  // Ongoing project tile: picture, number and status, title, one line, authors and a "View details" button.
+  // Ongoing project tile: picture, number and status, focus areas, title, one line, authors, "View details".
   function projectCard(p, i) {
-    var src = imgSrc(p.image);
+    var src = imgSrc(p.image), num = (i < 9 ? "0" : "") + (i + 1);
     var btn = el("button", { class: "btn btn-dark btn-sm ptile-btn", type: "button" }, ["View details", chev()]);
     btn.addEventListener("click", function () { openProject(p, i); });
-    return el("article", { class: "ptile" + (src ? "" : " no-img"), "data-reveal": "" }, [
-      src ? el("div", { class: "ptile-media" }, [el("img", { class: "ptile-img", src: src, alt: "", loading: "lazy" })]) : null,
+    var areas = p.areas || [];
+    return el("article", { class: "ptile" + (src ? "" : " no-img"), id: "project-" + (i + 1), "data-areas": areas.join("|"), "data-reveal": "" }, [
+      el("div", { class: "ptile-media" }, [src ? el("img", { class: "ptile-img", src: src, alt: "", loading: "lazy" }) : null]),
       el("div", { class: "ptile-body" }, [
-        el("p", { class: "ptile-meta" }, [el("span", { class: "ptile-num", text: (i < 9 ? "0" : "") + (i + 1) }), p.status ? el("span", { class: "status", text: p.status }) : null]),
+        el("p", { class: "ptile-meta" }, [
+          el("span", { class: "ptile-num", text: num }),
+          p.status ? el("span", { class: "ptile-status" + (/accept/i.test(p.status) ? " is-accepted" : ""), text: p.status }) : null
+        ]),
+        areas.length ? el("p", { class: "ptile-tags" }, areas.map(function (a) { return el("span", { text: a }); })) : null,
         richText(el("h3", {}), p.title),
         p.description ? richText(el("p", { class: "ptile-desc" }), p.description) : null,
-        el("p", { class: "ptile-authors" }, [authorList(p.authors)]),
+        el("p", { class: "ptile-authors" }, (p.authors || []).length ? [authorList(p.authors)] : [el("em", { text: "Authors to be added." })]),
         btn
       ])
     ]);
@@ -301,15 +306,15 @@
       }));
     } else {
       people = el("div", {}, [
-        el("ol", { class: "pd-authors" }, (p.authors || []).map(function (a) { return el("li", {}, [authorList([a])]); })),
-        el("p", { class: "pd-note", text: "Each author's contribution will be added here." })
+        (p.authors || []).length ? el("ol", { class: "pd-authors" }, p.authors.map(function (a) { return el("li", {}, [authorList([a])]); })) : null,
+        el("p", { class: "pd-note", text: (p.authors || []).length ? "Each author's contribution will be added here." : "Authors to be added." })
       ]);
     }
     var links = (p.links || []).map(function (l) { var u = safeUrl(l && l.url); return u ? el("a", { class: "btn btn-line btn-sm", href: u, target: "_blank", rel: "noopener" }, [l.label || "Link", chev()]) : null; }).filter(Boolean);
     projDialog.appendChild(el("div", { class: "pd" }, [
       src ? el("img", { class: "pd-img", src: src, alt: "" }) : null,
       el("div", { class: "pd-body" }, [
-        el("p", { class: "ptile-meta" }, [el("span", { class: "ptile-num", text: "Project " + (i < 9 ? "0" : "") + (i + 1) }), p.status ? el("span", { class: "status", text: p.status }) : null]),
+        el("p", { class: "pd-meta" }, [el("span", { class: "pd-num", text: "Project " + (i < 9 ? "0" : "") + (i + 1) }), p.status ? el("span", { class: "status", text: p.status }) : null]),
         richText(el("h2", { id: "pd-title" }), p.title),
         p.venue ? el("p", { class: "pd-venue", text: p.venue }) : null,
         el("h3", { class: "pd-h", text: "Overview" }),
@@ -690,6 +695,54 @@
     var pr = $("#projects");
     if (!ongoing.length) { pr.appendChild(el("p", { class: "empty", text: "Ongoing research will be listed here soon." })); }
     ongoing.forEach(function (p, i) { pr.appendChild(projectCard(p, i)); });
+
+    // Hero numbers, counted from data.js
+    var accepted = ongoing.filter(function (p) { return /accept/i.test(p.status || ""); }).length;
+    var people = {};
+    ongoing.forEach(function (p) { (p.authors || []).forEach(function (a) { people[a] = 1; }); });
+    [[ongoing.length, "Projects"], [accepted, "Accepted"], [Object.keys(people).length, "Researchers"]].forEach(function (f) {
+      $("#og-stats").appendChild(el("div", {}, [el("dt", { text: f[1] }), el("dd", { text: String(f[0]) })]));
+    });
+
+    // Filter by focus area (buttons above the tiles; the focus-area cards below do the same)
+    var fkey = "all";
+    function applyFilter(key) {
+      fkey = key; var shown = 0;
+      Array.prototype.forEach.call(pr.querySelectorAll(".ptile"), function (t) {
+        var on = key === "all" || (t.getAttribute("data-areas") || "").split("|").indexOf(key) !== -1;
+        t.hidden = !on; if (on) { shown++; }
+      });
+      Array.prototype.forEach.call($("#og-filter").children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-key") === key)); });
+      $("#og-count").textContent = key === "all" ? "" : shown + (shown === 1 ? " project" : " projects") + " in " + key + ".";
+    }
+    [["all", "All projects", ongoing.length]].concat(areas2.map(function (a) {
+      return [a.title, a.title, ongoing.filter(function (p) { return (p.areas || []).indexOf(a.title) !== -1; }).length];
+    })).forEach(function (f) {
+      if (f[0] !== "all" && !f[2]) { return; }
+      var b = el("button", { class: "chip", type: "button", "data-key": f[0], "aria-pressed": "false" }, [f[1], el("span", { class: "n", text: String(f[2]) })]);
+      b.addEventListener("click", function () { applyFilter(f[0]); });
+      $("#og-filter").appendChild(b);
+    });
+    applyFilter("all");
+    Array.prototype.forEach.call($("#pillars").children, function (card, k) {
+      card.setAttribute("href", "#projects-title");
+      card.addEventListener("click", function () { if (areas2[k]) { applyFilter(areas2[k].title); } });
+    });
+
+    // Project index in the hero: jumps to a tile and highlights it
+    ongoing.forEach(function (p, i) {
+      var a = el("a", { href: "#project-" + (i + 1) }, [
+        el("span", { class: "og-i-num", text: (i < 9 ? "0" : "") + (i + 1) }),
+        richText(el("span", { class: "og-i-name" }), p.short || p.title),
+        p.status ? el("span", { class: "og-i-status" + (/accept/i.test(p.status) ? " is-accepted" : ""), text: p.status }) : null
+      ]);
+      a.addEventListener("click", function () {
+        applyFilter("all");
+        var t = $("#project-" + (i + 1));
+        if (t) { t.classList.remove("is-flash"); void t.offsetWidth; t.classList.add("is-flash"); }
+      });
+      $("#og-index").appendChild(el("li", {}, [a]));
+    });
   }
 
   if (page === "publications") {
@@ -803,7 +856,7 @@
     draw();
   }
 
-  /* ---------- Hero / page-hero waves ---------- */
+  /* ---------- Hero chip animation ---------- */
   Array.prototype.forEach.call(document.querySelectorAll("[data-circuit]"), function (c) { animateCanvas(c, drawCircuit); });
 
   /* ---------- Reveal on scroll ---------- */
