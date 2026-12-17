@@ -14,6 +14,7 @@
   --gold:         #F3B24E;  /* secondary accent in animations */
   --paper:        #FFFFFF;
   --cream:        #FAF6F1;  /* tinted light sections */
+  --sand:         #F2E9DF;  /* deeper warm tint for home page sections */
   --text:         #1E1916;
   --muted:        #62574E;
   --line:         #E7DDD1;
@@ -153,6 +154,7 @@ a { color: inherit; text-underline-offset: 3px; }
 /* ---------- 6. Sections ---------- */
 .section { padding: var(--section-y) 0; }
 .section-cream { background: var(--cream); }
+.section-sand { background: var(--sand); }   /* warm, slightly deeper than cream: used instead of plain white on the home page */
 .section-deep { background: var(--deep); color: var(--on-dark); }
 .section-night { background: var(--night); color: var(--on-dark); }
 .section-deep .eyebrow, .section-night .eyebrow { color: var(--orange); }
