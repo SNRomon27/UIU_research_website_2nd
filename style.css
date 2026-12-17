@@ -164,17 +164,17 @@ a { color: inherit; text-underline-offset: 3px; }
 .section-deep .section-head .intro, .section-night .section-head .intro { color: var(--on-dark-muted); }
 
 /* About */
-.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: stretch; }
-/* Left column: a dark "lab panel" (oscilloscope + facts) that grows to the height of the text beside it */
+.about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: stretch; }
+/* Right column: a dark "lab panel" (oscilloscope + facts) that grows to the height of the text beside it */
 .about-side { display: flex; flex-direction: column; }
-.lab-panel { flex: 1; display: flex; flex-direction: column; margin-top: 28px; background: var(--night); border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 60px -36px rgba(14, 12, 11, 0.55); }
+.lab-panel { flex: 1; display: flex; flex-direction: column; background: var(--night); border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 60px -36px rgba(14, 12, 11, 0.55); }
 .scope { flex: 1; width: 100%; min-height: 300px; display: block; background: var(--night); }
 .lab-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line-dark); }
 .lab-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 18px 20px 20px; }   /* number on top, label below; numbers stay level when a label wraps */
 .lab-stat + .lab-stat { border-left: 1px solid var(--line-dark); }
 .lab-stat dd { margin: 0; font-size: clamp(1.8rem, 1.3rem + 1.4vw, 2.6rem); font-weight: 800; line-height: 1; color: var(--orange); letter-spacing: -0.03em; }
 .lab-stat dt { margin-top: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark-muted); }
-.about-body .about-lead { margin-top: 0; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem); line-height: 1.32; letter-spacing: -0.02em; font-weight: 300; color: var(--text); }
+.about-body .about-lead { margin-top: 18px; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem); line-height: 1.32; letter-spacing: -0.02em; font-weight: 300; color: var(--text); }
 .about-body .about-lead strong { font-weight: 700; }
 .about-body p { margin-top: 18px; color: var(--muted); font-size: 1.02rem; }
 .about-sup { margin-top: 22px; font-size: 0.95rem; color: var(--muted); }
