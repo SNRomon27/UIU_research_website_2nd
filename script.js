@@ -448,43 +448,66 @@
     ctx.fillText("SDAB", L.cx, L.cy);
     ctx.restore();
   }
-  // About: an oscilloscope screen with three channels (sine, heartbeat-like pulse, square) and a sweeping cursor.
+  // About: three oscilloscope channels (sine, heartbeat-like pulse, clock) drawn straight on the section's
+  // background, over the same faint blueprint grid as the Ongoing page. They sit above the facts in the right
+  // column, bleed off the right edge and fade out towards the text, so they read as part of the page.
   function drawScope(ctx, w, h, t) {
-    ctx.fillStyle = "#0E0C0B"; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(255,255,255,0.07)"; ctx.lineWidth = 1;
-    for (var gx = 0; gx <= w; gx += w / 10) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
-    for (var gy = 0; gy <= h; gy += h / 9) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
-    var band = h / 3, amp = band * 0.28;
+    var canvas = ctx.canvas, side = $("#about-side"), stats = $("#lab-stats");
+    if (!side || !stats) { return; }
+    var c = canvas.getBoundingClientRect(), sr = side.getBoundingClientRect(), st = stats.getBoundingClientRect();
+    var wide = w >= 960;
+    var x0 = wide ? sr.left - c.left - 120 : 0, x1 = w;
+    var y0 = wide ? sr.top - c.top : sr.top - c.top - 10, y1 = st.top - c.top - 14;
+    if (y1 - y0 < 120) { return; }
+    var rw = x1 - x0, rh = y1 - y0;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x0, y0, rw, rh); ctx.clip();
+    // grid
+    ctx.strokeStyle = "rgba(179,68,14,0.09)"; ctx.lineWidth = 1;
+    for (var gx = Math.floor(x0 / 44) * 44; gx <= x1; gx += 44) { ctx.beginPath(); ctx.moveTo(gx + 0.5, y0); ctx.lineTo(gx + 0.5, y1); ctx.stroke(); }
+    for (var gy = Math.floor(y0 / 44) * 44; gy <= y1; gy += 44) { ctx.beginPath(); ctx.moveTo(x0, gy + 0.5); ctx.lineTo(x1, gy + 0.5); ctx.stroke(); }
+    var band = rh / 3, amp = band * 0.28, ph0 = x0;
     // CH1: sine
     ctx.beginPath();
-    for (var x = 0; x <= w; x += 3) { var y = band * 0.55 + Math.sin(x / w * Math.PI * 6 - t * 2.2) * amp; if (x === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); } }
-    ctx.strokeStyle = "#F3B24E"; ctx.lineWidth = 2; ctx.stroke();
+    for (var x = x0; x <= x1; x += 3) { var y = y0 + band * 0.55 + Math.sin((x - ph0) / 470 * Math.PI * 2 - t * 2.2) * amp; if (x === x0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); } }
+    ctx.strokeStyle = "#D98A1E"; ctx.lineWidth = 2; ctx.stroke();
     // CH2: pulse
     ctx.beginPath();
-    var period = w / 3, shift = (t * 70) % period, base2 = band * 1.6;
-    for (var x2 = 0; x2 <= w; x2 += 2) {
-      var ph = ((x2 + shift) % period) / period, y2 = base2;
+    var period = 220, shift = (t * 70) % period, base2 = y0 + band * 1.55;
+    for (var x2 = x0; x2 <= x1; x2 += 2) {
+      var ph = ((x2 - ph0 + shift) % period) / period, y2 = base2;
       if (ph > 0.40 && ph < 0.44) { y2 -= (ph - 0.40) / 0.04 * amp * 0.3; }
       else if (ph >= 0.44 && ph < 0.47) { y2 -= amp * 0.3 - (ph - 0.44) / 0.03 * amp * 1.4; }
       else if (ph >= 0.47 && ph < 0.52) { y2 += amp * 1.1 - (ph - 0.47) / 0.05 * amp * 1.25; }
       else if (ph >= 0.52 && ph < 0.55) { y2 -= amp * 0.15 - (ph - 0.52) / 0.03 * amp * 0.15; }
-      if (x2 === 0) { ctx.moveTo(x2, y2); } else { ctx.lineTo(x2, y2); }
+      if (x2 === x0) { ctx.moveTo(x2, y2); } else { ctx.lineTo(x2, y2); }
     }
     ctx.strokeStyle = "#F56726"; ctx.lineWidth = 2; ctx.stroke();
-    // CH3: square (clock)
+    // CH3: clock
     ctx.beginPath();
-    var p3 = w / 8, s3 = (t * 40) % p3, base3 = band * 2.55;
-    for (var x3 = 0; x3 <= w; x3 += 1) {
-      var hi = ((x3 + s3) % p3) < p3 / 2, y3 = base3 + (hi ? -amp * 0.7 : amp * 0.7);
-      if (x3 === 0) { ctx.moveTo(x3, y3); } else { ctx.lineTo(x3, y3); }
+    var p3 = 60, s3 = (t * 40) % p3, base3 = y0 + band * 2.5;
+    for (var x3 = x0; x3 <= x1; x3 += 1) {
+      var hi = ((x3 - ph0 + s3) % p3) < p3 / 2, y3 = base3 + (hi ? -amp * 0.6 : amp * 0.6);
+      if (x3 === x0) { ctx.moveTo(x3, y3); } else { ctx.lineTo(x3, y3); }
     }
-    ctx.strokeStyle = "rgba(246,240,233,0.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.strokeStyle = "rgba(30,25,22,0.38)"; ctx.lineWidth = 1.5; ctx.stroke();
     // sweeping cursor
-    var cx = (t * 60) % w;
-    ctx.fillStyle = "rgba(245,103,38,0.10)"; ctx.fillRect(cx - 14, 0, 28, h);
-    ctx.fillStyle = "rgba(245,103,38,0.55)"; ctx.fillRect(cx, 0, 1, h);
-    ctx.fillStyle = "rgba(246,240,233,0.55)"; ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText("CH1  SINE", 12, 20); ctx.fillText("CH2  PULSE", 12, band + 18); ctx.fillText("CH3  CLOCK", 12, band * 2 + 18);
+    var cx = x0 + (t * 60) % rw;
+    ctx.fillStyle = "rgba(245,103,38,0.08)"; ctx.fillRect(cx - 14, y0, 28, rh);
+    ctx.fillStyle = "rgba(245,103,38,0.45)"; ctx.fillRect(cx, y0, 1, rh);
+    // channel labels, aligned with the facts column
+    var lx = (wide ? sr.left - c.left : 16) + 2;
+    ctx.fillStyle = "rgba(30,25,22,0.5)"; ctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("CH1  SINE", lx, y0 + 26); ctx.fillText("CH2  PULSE", lx, y0 + band + 18); ctx.fillText("CH3  CLOCK", lx, y0 + band * 2 + 18);
+    // fade out towards the text (left) and softly at the top and bottom
+    ctx.globalCompositeOperation = "destination-in";
+    var fx = ctx.createLinearGradient(x0, 0, x0 + (wide ? 160 : 1), 0);
+    fx.addColorStop(0, "rgba(0,0,0,0)"); fx.addColorStop(1, "rgba(0,0,0,1)");
+    ctx.fillStyle = fx; ctx.fillRect(x0, y0, rw, rh);
+    var fy = ctx.createLinearGradient(0, y0, 0, y1);
+    fy.addColorStop(0, "rgba(0,0,0,0)"); fy.addColorStop(0.08, "rgba(0,0,0,1)"); fy.addColorStop(0.92, "rgba(0,0,0,1)"); fy.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = fy; ctx.fillRect(x0, y0, rw, rh);
+    ctx.restore();
   }
 
   /* =====================================================================
