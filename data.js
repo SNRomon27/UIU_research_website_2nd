@@ -211,6 +211,8 @@ window.SITE = {
     {
       type: "ongoing",
       title: "A 1-V Ultra-Low-Power Recycling Current-Reuse OTA for Wearable Analog Front-End Applications",
+      short: "1-V recycling current-reuse OTA",   // short name for the project index at the top of the page
+      areas: ["Analog and RF ICs"],   // focus areas (titles from group.areas), used by the filter buttons
       status: "Writing",
       description: "An ultra-low-power amplifier (OTA) for the analog front-ends of wearable devices.",
       overview: "An operational transconductance amplifier (OTA) that runs from a 1-V supply at ultra-low power. A recycling current-reuse structure lets the same bias current do more work, which suits battery-powered wearable devices. The amplifier is intended as a building block for wearable analog front-ends.",
@@ -222,6 +224,8 @@ window.SITE = {
     {
       type: "ongoing",
       title: "A 0.9-V Ultra-Low-Power Mixed-Signal Front-End in 45-nm CMOS for Fetal ECG Monitoring Using Maternal-Triggered Blanking",
+      short: "Fetal ECG front-end",
+      areas: ["Analog and RF ICs", "Biosensors"],
       status: "In progress",
       description: "A 0.9-V mixed-signal front-end that picks out the fetal heartbeat from the mother's ECG.",
       overview: "A mixed-signal front-end in 45-nm CMOS, running from a 0.9-V supply, for monitoring the fetal ECG. The mother's much stronger heartbeat is used to trigger a short blanking window, so that the weaker fetal signal can be picked out. The aim is low-power, long-term monitoring during pregnancy.",
@@ -233,6 +237,8 @@ window.SITE = {
     {
       type: "ongoing",
       title: "A Low-Noise CDS Analog Front-End Using Subthreshold g_{m}/I_{D} Designed OTA for Sensor",
+      short: "Low-noise CDS sensor front-end",
+      areas: ["Analog and RF ICs", "Biosensors"],
       status: "Accepted · ICECE",
       venue: "ICECE (Accepted)",
       description: "A low-noise sensor front-end using correlated double sampling (CDS).",
@@ -245,6 +251,8 @@ window.SITE = {
     {
       type: "ongoing",
       title: "Digital Switching and Analog Response of 16 nm MoS_{2} FinFETs Compared With 45 nm Silicon CMOS",
+      short: "MoS_{2} FinFET vs silicon CMOS",
+      areas: ["Semiconductor Devices"],
       status: "In progress",
       description: "Comparing MoS_{2} FinFETs with silicon CMOS for digital and analog use.",
       overview: "A study of 16-nm FinFETs with a molybdenum disulfide (MoS_{2}) channel, compared with 45-nm silicon CMOS. The devices are looked at both as digital switches and for their analog behaviour.",
@@ -256,6 +264,8 @@ window.SITE = {
     {
       type: "ongoing",
       title: "Deep-Nanoscale Electrostatic Engineering of InP Cylindrical Gate-All-Around FETs with Bilayer Gate Dielectrics",
+      short: "InP cylindrical GAA FET",
+      areas: ["Semiconductor Devices"],
       status: "In progress",
       description: "Indium phosphide gate-all-around transistors with a two-layer gate dielectric.",
       overview: "A device study of cylindrical gate-all-around (GAA) FETs with an indium phosphide (InP) channel at deep-nanoscale sizes. It looks at how a two-layer (bilayer) gate dielectric shapes the electrostatics of the channel.",
@@ -267,11 +277,31 @@ window.SITE = {
     {
       type: "ongoing",
       title: "A 14 nm In_{0.53}Ga_{0.47}As Gate-All-Around FET With an Al_{2}O_{3}/HfO_{2} Stacked Gate and a Dual-κ Underlap Spacer",
+      short: "14-nm InGaAs GAA FET",
+      areas: ["Semiconductor Devices"],
       status: "In progress",
       description: "A 14-nm InGaAs gate-all-around transistor with a stacked gate and dual-κ spacers.",
-      overview: "A 14-nm gate-all-around FET with an In_{0.53}Ga_{0.47}As channel. It combines a stacked Al_{2}O_{3}/HfO_{2} gate dielectric with underlap spacers made of two materials with different dielectric constants (dual-κ).",
+      overview: [
+        "Shrinking an In_{0.53}Ga_{0.47}As gate-all-around (GAA) FET to a 14-nm gate opens a leakage path that better electrostatics alone does not close: electrons tunnel straight through the short barrier between source and drain.",
+        "The study uses quantum-transport (mode-space NEGF) simulations of a cylindrical nanowire, 2 nm in radius, gated by 1.0 nm of Al_{2}O_{3} and 2.5 nm of HfO_{2}. Adding 3-nm undoped underlaps under a dual-κ spacer (Al_{2}O_{3} at the gate edge, SiO_{2} over the source and drain) lowers the subthreshold swing from 65.4 to 60.33 mV/dec, close to the ideal limit, with low drain-induced barrier lowering.",
+        "Comparisons with Al_{2}O_{3}-only and HfO_{2}-only gates of the same equivalent oxide thickness show what the stacked gate adds. The model is ballistic and trap-free, so the figures are best-case estimates."
+      ],
       image: "project-ingaas-gaa.svg",
       authors: ["Sanjit Debnath Srijon", "Md. Jahidul Islam Akash", "Md. Raghib Shahiriyar Hossen Rifat", "M. Samaun Nour Romon", "Md. Towhidur Rahaman Nahid", "Md. Iqbal Bahar Chowdhury"],
+      contributions: [],
+      links: []
+    },
+
+    {
+      type: "ongoing",
+      title: "A 45-nm CMOS Chopper-Stabilized Low-Noise Amplifier for High-Sensitivity Measurement of Low-Frequency Biomedical Signals",
+      short: "Chopper-stabilized LNA",
+      areas: ["Analog and RF ICs", "Biosensors"],
+      status: "In progress",
+      description: "A chopper-stabilized low-noise amplifier for slow, weak biomedical signals.",
+      overview: "A low-noise amplifier in 45-nm CMOS for measuring weak, low-frequency biomedical signals. Chopper stabilization moves the signal away from the amplifier's offset and 1/f noise before it is amplified, then brings it back, so that very slow signals can be measured with high sensitivity.",
+      image: "project-chopper-lna.svg",
+      authors: [],   // authors to be added
       contributions: [],
       links: []
     },
@@ -280,6 +310,8 @@ window.SITE = {
     // {
     //   type: "ongoing",
     //   title: "Paper title",
+    //   short: "Short name",
+    //   areas: ["Analog and RF ICs"],
     //   status: "Writing",
     //   description: "One line about the topic, shown on the tile.",
     //   overview: "Two or three general lines shown by View details. No results before publication.",

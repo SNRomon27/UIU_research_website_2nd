@@ -13,7 +13,7 @@ The layout takes ideas from a modern university research-laboratory website: a d
 | Page | File | What it shows |
 |------|------|---------------|
 | Home | `index.html` | Hero with the two latest papers, About us, Research focus, Recent publications (tiles), Ongoing research, People, Join the group |
-| Research -> Ongoing Research | `ongoing.html` | Focus areas and current projects as tiles; "View details" opens a short overview and the author contributions |
+| Research -> Ongoing Research | `ongoing.html` | Project index and numbers, project tiles with filter buttons by focus area ("View details" opens a short overview and the author contributions), focus areas |
 | Research -> Publications | `publications.html` | All papers, newest first: filter by type, search, more papers load as you scroll, Read more, View paper, Cite |
 | Team | `team.html` | Supervisor, Research Assistants, Undergraduate Researchers (filters and search); click a person to read the full profile |
 
@@ -37,6 +37,8 @@ Ongoing projects (`papers` with `type: "ongoing"`) appear as tiles in the order 
 - `overview`: the short abstract shown by **View details**.
 - `contributions`: who did what, shown by **View details**, e.g. `[{ name: "Rifatuzzaman Apu", role: "Circuit design and simulation" }]`. While it is empty, the pop-up lists the authors instead.
 - `venue`: e.g. `"ICECE (Accepted)"`.
+- `short`: a short name for the project index at the top of the Ongoing page.
+- `areas`: the focus areas the project belongs to (titles from `group.areas`); used by the filter buttons. A status containing "Accepted" is shown in green.
 - In `title`, `description` and `overview`, `_{...}` is shown as a subscript, e.g. `MoS_{2}` or `g_{m}/I_{D}`.
 
 Fields from the first design that this design does not use: `heroSlides`, `teamBanner`, `interests`, `showWhere`. They can stay; they are simply ignored.
