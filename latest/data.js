@@ -197,19 +197,82 @@ window.SITE = {
 
     // ======================================================================
     //  4A. ONGOING PAPERS
-    //      Required: type, title.  Optional: status, description, image, authors, links.
-    //      status examples: "Data collection", "Writing", "Under review"
+    //      Required: type, title.  Optional: status, description, overview, image, authors, contributions, links.
+    //      status examples: "Data collection", "Writing", "Under review", "Accepted · ICECE"
+    //      description   = one line on the tile.   overview = the short abstract shown by "View details".
+    //      contributions = who did what, shown by "View details", e.g.
+    //        contributions: [{ name: "Rifatuzzaman Apu", role: "Circuit design and simulation" }, { name: "Md. Iqbal Bahar Chowdhury", role: "Supervision" }]
     // ======================================================================
 
     // ---- Add new ongoing papers ABOVE the template below (keep the comma) ----
 
+    // Shown in this order on the Ongoing Research page (1, 2, 3, ...).
+    // In titles and overviews, _{...} is written smaller and lower (subscript), e.g. "MoS_{2}", "g_{m}/I_{D}".
     {
       type: "ongoing",
       title: "A 1-V Ultra-Low-Power Recycling Current-Reuse OTA for Wearable Analog Front-End Applications",
       status: "Writing",
-      description: "Low-voltage, low-power analog circuit design for wearable front-end applications.",
-      image: "project-ota.svg",   // optional picture: a file inside "images"
-      authors: ["Md. Iqbal Bahar Chowdhury", "Author name", "Author name"],
+      description: "An ultra-low-power amplifier (OTA) for the analog front-ends of wearable devices.",
+      overview: "An operational transconductance amplifier (OTA) that runs from a 1-V supply at ultra-low power. A recycling current-reuse structure lets the same bias current do more work, which suits battery-powered wearable devices. The amplifier is intended as a building block for wearable analog front-ends.",
+      image: "project-ota.svg",
+      authors: ["Dipu Chandra Sarker", "Rifatuzzaman Apu", "Mohammad Johirul Islam", "Md. Iqbal Bahar Chowdhury"],
+      contributions: [],
+      links: []
+    },
+    {
+      type: "ongoing",
+      title: "A 0.9-V Ultra-Low-Power Mixed-Signal Front-End in 45-nm CMOS for Fetal ECG Monitoring Using Maternal-Triggered Blanking",
+      status: "In progress",
+      description: "A 0.9-V mixed-signal front-end that picks out the fetal heartbeat from the mother's ECG.",
+      overview: "A mixed-signal front-end in 45-nm CMOS, running from a 0.9-V supply, for monitoring the fetal ECG. The mother's much stronger heartbeat is used to trigger a short blanking window, so that the weaker fetal signal can be picked out. The aim is low-power, long-term monitoring during pregnancy.",
+      image: "project-fecg.svg",
+      authors: ["Md. Raghib Shahiriyar Hossen Rifat", "M. Samaun Nour Romon", "Md. Towhidur Rahaman Nahid", "Rifatuzzaman Apu", "Mohammad Johirul Islam", "Md. Iqbal Bahar Chowdhury"],
+      contributions: [],
+      links: []
+    },
+    {
+      type: "ongoing",
+      title: "A Low-Noise CDS Analog Front-End Using Subthreshold g_{m}/I_{D} Designed OTA for Sensor",
+      status: "Accepted · ICECE",
+      venue: "ICECE (Accepted)",
+      description: "A low-noise sensor front-end using correlated double sampling (CDS).",
+      overview: "An analog front-end for reading out sensors. Correlated double sampling (CDS) removes offset and low-frequency noise, and the amplifier (OTA) is sized with the g_{m}/I_{D} method in the subthreshold region to keep noise and power low. The paper has been accepted at ICECE.",
+      image: "project-cds.svg",
+      authors: ["Rifatuzzaman Apu", "Mohammad Johirul Islam", "Md. Iqbal Bahar Chowdhury"],
+      contributions: [],
+      links: []
+    },
+    {
+      type: "ongoing",
+      title: "Digital Switching and Analog Response of 16 nm MoS_{2} FinFETs Compared With 45 nm Silicon CMOS",
+      status: "In progress",
+      description: "Comparing MoS_{2} FinFETs with silicon CMOS for digital and analog use.",
+      overview: "A study of 16-nm FinFETs with a molybdenum disulfide (MoS_{2}) channel, compared with 45-nm silicon CMOS. The devices are looked at both as digital switches and for their analog behaviour.",
+      image: "project-mos2-finfet.svg",
+      authors: ["Rifatuzzaman Apu", "Mohammad Johirul Islam", "Md. Iqbal Bahar Chowdhury"],
+      contributions: [],
+      links: []
+    },
+    {
+      type: "ongoing",
+      title: "Deep-Nanoscale Electrostatic Engineering of InP Cylindrical Gate-All-Around FETs with Bilayer Gate Dielectrics",
+      status: "In progress",
+      description: "Indium phosphide gate-all-around transistors with a two-layer gate dielectric.",
+      overview: "A device study of cylindrical gate-all-around (GAA) FETs with an indium phosphide (InP) channel at deep-nanoscale sizes. It looks at how a two-layer (bilayer) gate dielectric shapes the electrostatics of the channel.",
+      image: "project-inp-gaa.svg",
+      authors: ["Dipu Chandra Sarker", "Md. Mazharul Islam Chowdhury", "Omar Faysal Ornob", "Zihadul Islam Shihab", "Rifatuzzaman Apu", "Mohammad Johirul Islam", "Md. Iqbal Bahar Chowdhury"],
+      contributions: [],
+      links: []
+    },
+    {
+      type: "ongoing",
+      title: "A 14 nm In_{0.53}Ga_{0.47}As Gate-All-Around FET With an Al_{2}O_{3}/HfO_{2} Stacked Gate and a Dual-κ Underlap Spacer",
+      status: "In progress",
+      description: "A 14-nm InGaAs gate-all-around transistor with a stacked gate and dual-κ spacers.",
+      overview: "A 14-nm gate-all-around FET with an In_{0.53}Ga_{0.47}As channel. It combines a stacked Al_{2}O_{3}/HfO_{2} gate dielectric with underlap spacers made of two materials with different dielectric constants (dual-κ).",
+      image: "project-ingaas-gaa.svg",
+      authors: ["Sanjit Debnath Srijon", "Md. Jahidul Islam Akash", "Md. Raghib Shahiriyar Hossen Rifat", "M. Samaun Nour Romon", "Md. Towhidur Rahaman Nahid", "Md. Iqbal Bahar Chowdhury"],
+      contributions: [],
       links: []
     },
 
@@ -218,9 +281,11 @@ window.SITE = {
     //   type: "ongoing",
     //   title: "Paper title",
     //   status: "Writing",
-    //   description: "One or two general lines about the topic. No methods or results before publication.",
+    //   description: "One line about the topic, shown on the tile.",
+    //   overview: "Two or three general lines shown by View details. No results before publication.",
     //   image: "project-name.jpg",
-    //   authors: ["Md. Iqbal Bahar Chowdhury", "Member name", "Member name"],
+    //   authors: ["Member name", "Member name", "Md. Iqbal Bahar Chowdhury"],
+    //   contributions: [],
     //   links: []
     // },
 

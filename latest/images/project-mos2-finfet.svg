@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2b38"/><stop offset="1" stop-color="#0b141c"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity="0.05"/></pattern>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f58220" stop-opacity="0.4"/><stop offset="1" stop-color="#f58220" stop-opacity="0"/></radialGradient>
+
+</defs>
+<rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#grid)"/>
+<ellipse cx="300" cy="220" rx="230" ry="150" fill="url(#glow)"/>
+<g stroke-linejoin="round">
+<path d="M120 300 L300 380 L480 300 L300 220 Z" fill="#14222e" stroke="#3d5568"/>
+<path d="M200 270 L360 340 L360 300 L200 230 Z" fill="#1f6f8b" stroke="#6fc3df" stroke-opacity="0.6"/>
+<path d="M200 230 L360 300 L400 282 L240 212 Z" fill="#2c8fb0" stroke="#6fc3df" stroke-opacity="0.6"/>
+<path d="M360 340 L400 322 L400 282 L360 300 Z" fill="#185a72" stroke="#6fc3df" stroke-opacity="0.6"/>
+<path d="M255 222 L305 244 L305 330 L255 308 Z" fill="#f56726" fill-opacity="0.85" stroke="#ffb27f">
+<animate attributeName="fill-opacity" values="0.55;0.95;0.55" dur="2s" repeatCount="indefinite"/></path>
+<path d="M255 222 L295 204 L345 226 L305 244 Z" fill="#ff8a4c" stroke="#ffb27f"/>
+<path d="M305 244 L345 226 L345 312 L305 330 Z" fill="#c94f17" stroke="#ffb27f"/>
+</g>
+<text x="120" y="410" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#8fa6b8">MoS&#8322; FIN · 16 nm</text>
+<polyline points="-100.0,120.0 -100.0,80.0 -50.0,80.0 -50.0,120.0 0.0,120.0 0.0,80.0 50.0,80.0 50.0,120.0 100.0,120.0 100.0,80.0 150.0,80.0 150.0,120.0 200.0,120.0 200.0,80.0 250.0,80.0 250.0,120.0 300.0,120.0 300.0,80.0 350.0,80.0 350.0,120.0 400.0,120.0 400.0,80.0 450.0,80.0 450.0,120.0 500.0,120.0 500.0,80.0 550.0,80.0 550.0,120.0 600.0,120.0 600.0,80.0 650.0,80.0 650.0,120.0 700.0,120.0 700.0,80.0 750.0,80.0 750.0,120.0 800.0,120.0 800.0,80.0 850.0,80.0 850.0,120.0" fill="none" stroke="#f3b24e" stroke-width="2.5" transform="translate(0,0)"><animateTransform attributeName="transform" type="translate" from="0 0" to="-100 0" dur="1.6s" repeatCount="indefinite"/></polyline>
+<text x="40" y="52" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#8fa6b8">DIGITAL SWITCHING</text>
+<g fill="none" stroke="#cfd9e2" stroke-opacity="0.5"><path d="M560 160 V380 H780"/></g>
+<polyline points="560.0,379.1 564.0,378.9 568.0,378.6 572.0,378.3 576.0,377.9 580.0,377.3 584.0,376.7 588.0,375.9 592.0,374.9 596.0,373.6 600.0,372.1 604.0,370.2 608.0,367.9 612.0,365.1 616.0,361.6 620.0,357.5 624.0,352.6 628.0,346.7 632.0,339.9 636.0,332.0 640.0,323.0 644.0,313.0 648.0,302.0 652.0,290.1 656.0,277.7 660.0,265.0 664.0,252.3 668.0,239.9 672.0,228.0 676.0,217.0 680.0,207.0 684.0,198.0 688.0,190.1 692.0,183.3 696.0,177.4 700.0,172.5 704.0,168.4 708.0,164.9 712.0,162.1 716.0,159.8 720.0,157.9 724.0,156.4 728.0,155.1 732.0,154.1 736.0,153.3 740.0,152.7 744.0,152.1 748.0,151.7 752.0,151.4 756.0,151.1 760.0,150.9" fill="none" stroke="#f56726" stroke-width="3"/>
+<circle r="6" fill="#f3b24e"><animateMotion dur="3s" repeatCount="indefinite" path="M560.0,379.1 L564.0,378.9 L568.0,378.6 L572.0,378.3 L576.0,377.9 L580.0,377.3 L584.0,376.7 L588.0,375.9 L592.0,374.9 L596.0,373.6 L600.0,372.1 L604.0,370.2 L608.0,367.9 L612.0,365.1 L616.0,361.6 L620.0,357.5 L624.0,352.6 L628.0,346.7 L632.0,339.9 L636.0,332.0 L640.0,323.0 L644.0,313.0 L648.0,302.0 L652.0,290.1 L656.0,277.7 L660.0,265.0 L664.0,252.3 L668.0,239.9 L672.0,228.0 L676.0,217.0 L680.0,207.0 L684.0,198.0 L688.0,190.1 L692.0,183.3 L696.0,177.4 L700.0,172.5 L704.0,168.4 L708.0,164.9 L712.0,162.1 L716.0,159.8 L720.0,157.9 L724.0,156.4 L728.0,155.1 L732.0,154.1 L736.0,153.3 L740.0,152.7 L744.0,152.1 L748.0,151.7 L752.0,151.4 L756.0,151.1 L760.0,150.9"/></circle>
+<text x="560" y="410" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#8fa6b8">ANALOG RESPONSE</text>
+</svg>
