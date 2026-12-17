@@ -247,31 +247,21 @@ a { color: inherit; text-underline-offset: 3px; }
 .ptile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .ptile-tags span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); background: rgba(245, 103, 38, 0.1); padding: 3px 8px; border-radius: 4px; }
 .ptile.no-img .ptile-media { background: linear-gradient(135deg, var(--night), #3a2216); }
-.ptile.is-flash { animation: flash 1.6s var(--ease); }
-@keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 103, 38, 0); } 20% { box-shadow: 0 0 0 4px rgba(245, 103, 38, 0.9); } }
 .pd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; }
 .pd-num { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- Ongoing research page ---------- */
 .og-hero { position: relative; overflow: hidden; background: #FCEFE6; border-bottom: 1px solid var(--line); padding: clamp(3.5rem, 2.5rem + 4vw, 6rem) 0; }
 .og-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(179, 68, 14, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(179, 68, 14, 0.08) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at 75% 40%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 75% 40%, #000 0%, transparent 70%); pointer-events: none; }
-.og-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.og-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
 .og-hero h1 { margin-top: 14px; font-size: clamp(2.6rem, 1.6rem + 4vw, 4.8rem); font-weight: 300; letter-spacing: -0.035em; line-height: 1.02; }
 .og-hero h1 strong { font-weight: 800; color: var(--orange); }
 .og-hero .text { margin-top: 20px; max-width: 34em; color: var(--muted); font-size: 1.05rem; }
-.og-stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 32px 0 0; }
-.og-stats div { display: flex; flex-direction: column-reverse; }
-.og-stats dd { margin: 0; font-size: clamp(2rem, 1.5rem + 1.5vw, 2.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--text); }
+.og-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 2px solid var(--text); }
+.og-stats div + div { border-left: 1px solid rgba(30, 25, 22, 0.15); padding-left: 18px; }
+.og-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: 16px; }
+.og-stats dd { margin: 0; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--text); }
 .og-stats dt { margin-top: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.og-index { background: var(--night); color: var(--on-dark); border-radius: 14px; padding: 22px 10px 12px; box-shadow: 0 40px 70px -40px rgba(14, 12, 11, 0.6); }
-.og-index-title { padding: 0 14px 12px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); border-bottom: 1px solid var(--line-dark); }
-.og-index ol { list-style: none; margin: 6px 0 0; padding: 0; }
-.og-index a { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; color: var(--on-dark); text-decoration: none; transition: background 0.2s; }
-.og-index a:hover, .og-index a:focus-visible { background: rgba(255, 255, 255, 0.07); }
-.og-i-num { font-weight: 800; color: var(--orange); font-size: 0.9rem; }
-.og-i-name { font-weight: 600; font-size: 0.95rem; }
-.og-i-status { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark-muted); white-space: nowrap; }
-.og-i-status.is-accepted { color: #9ff0c4; }
 .og-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .og-count { min-height: 1.4em; margin-bottom: 14px; color: var(--muted); font-size: 0.9rem; }
 #projects-title { scroll-margin-top: 110px; }

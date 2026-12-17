@@ -770,20 +770,6 @@
       card.addEventListener("click", function () { if (areas2[k]) { applyFilter(areas2[k].title); } });
     });
 
-    // Project index in the hero: jumps to a tile and highlights it
-    ongoing.forEach(function (p, i) {
-      var a = el("a", { href: "#project-" + (i + 1) }, [
-        el("span", { class: "og-i-num", text: (i < 9 ? "0" : "") + (i + 1) }),
-        richText(el("span", { class: "og-i-name" }), p.short || p.title),
-        p.status ? el("span", { class: "og-i-status" + (/accept/i.test(p.status) ? " is-accepted" : ""), text: p.status }) : null
-      ]);
-      a.addEventListener("click", function () {
-        applyFilter("all");
-        var t = $("#project-" + (i + 1));
-        if (t) { t.classList.remove("is-flash"); void t.offsetWidth; t.classList.add("is-flash"); }
-      });
-      $("#og-index").appendChild(el("li", {}, [a]));
-    });
   }
 
   if (page === "publications") {
