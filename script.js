@@ -448,28 +448,43 @@
     ctx.fillText("SDAB", L.cx, L.cy);
     ctx.restore();
   }
-  // About: an oscilloscope screen with a sine trace and a heartbeat-like pulse trace.
+  // About: an oscilloscope screen with three channels (sine, heartbeat-like pulse, square) and a sweeping cursor.
   function drawScope(ctx, w, h, t) {
     ctx.fillStyle = "#0E0C0B"; ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = "rgba(255,255,255,0.07)"; ctx.lineWidth = 1;
     for (var gx = 0; gx <= w; gx += w / 10) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
-    for (var gy = 0; gy <= h; gy += h / 8) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+    for (var gy = 0; gy <= h; gy += h / 9) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+    var band = h / 3, amp = band * 0.28;
+    // CH1: sine
     ctx.beginPath();
-    for (var x = 0; x <= w; x += 3) { var y = h * 0.32 + Math.sin(x / w * Math.PI * 6 - t * 2.2) * h * 0.1; if (x === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); } }
+    for (var x = 0; x <= w; x += 3) { var y = band * 0.55 + Math.sin(x / w * Math.PI * 6 - t * 2.2) * amp; if (x === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); } }
     ctx.strokeStyle = "#F3B24E"; ctx.lineWidth = 2; ctx.stroke();
+    // CH2: pulse
     ctx.beginPath();
-    var period = w / 3, shift = (t * 70) % period;
+    var period = w / 3, shift = (t * 70) % period, base2 = band * 1.6;
     for (var x2 = 0; x2 <= w; x2 += 2) {
-      var ph = ((x2 + shift) % period) / period, y2 = h * 0.72;
-      if (ph > 0.40 && ph < 0.44) { y2 -= (ph - 0.40) / 0.04 * h * 0.08; }
-      else if (ph >= 0.44 && ph < 0.47) { y2 -= h * 0.08 - (ph - 0.44) / 0.03 * h * 0.34; }
-      else if (ph >= 0.47 && ph < 0.52) { y2 += h * 0.26 - (ph - 0.47) / 0.05 * h * 0.30; }
-      else if (ph >= 0.52 && ph < 0.55) { y2 -= h * 0.04 - (ph - 0.52) / 0.03 * h * 0.04; }
+      var ph = ((x2 + shift) % period) / period, y2 = base2;
+      if (ph > 0.40 && ph < 0.44) { y2 -= (ph - 0.40) / 0.04 * amp * 0.3; }
+      else if (ph >= 0.44 && ph < 0.47) { y2 -= amp * 0.3 - (ph - 0.44) / 0.03 * amp * 1.4; }
+      else if (ph >= 0.47 && ph < 0.52) { y2 += amp * 1.1 - (ph - 0.47) / 0.05 * amp * 1.25; }
+      else if (ph >= 0.52 && ph < 0.55) { y2 -= amp * 0.15 - (ph - 0.52) / 0.03 * amp * 0.15; }
       if (x2 === 0) { ctx.moveTo(x2, y2); } else { ctx.lineTo(x2, y2); }
     }
     ctx.strokeStyle = "#F56726"; ctx.lineWidth = 2; ctx.stroke();
+    // CH3: square (clock)
+    ctx.beginPath();
+    var p3 = w / 8, s3 = (t * 40) % p3, base3 = band * 2.55;
+    for (var x3 = 0; x3 <= w; x3 += 1) {
+      var hi = ((x3 + s3) % p3) < p3 / 2, y3 = base3 + (hi ? -amp * 0.7 : amp * 0.7);
+      if (x3 === 0) { ctx.moveTo(x3, y3); } else { ctx.lineTo(x3, y3); }
+    }
+    ctx.strokeStyle = "rgba(246,240,233,0.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+    // sweeping cursor
+    var cx = (t * 60) % w;
+    ctx.fillStyle = "rgba(245,103,38,0.10)"; ctx.fillRect(cx - 14, 0, 28, h);
+    ctx.fillStyle = "rgba(245,103,38,0.55)"; ctx.fillRect(cx, 0, 1, h);
     ctx.fillStyle = "rgba(246,240,233,0.55)"; ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText("CH1  SINE", 12, 20); ctx.fillText("CH2  PULSE", 12, h * 0.5 + 18);
+    ctx.fillText("CH1  SINE", 12, 20); ctx.fillText("CH2  PULSE", 12, band + 18); ctx.fillText("CH3  CLOCK", 12, band * 2 + 18);
   }
 
   /* =====================================================================
@@ -544,6 +559,13 @@
 
     mixText($("#about-lead"), G.aboutLead || about[0] || "");
     about.slice(1).forEach(function (t) { $("#about-body").insertBefore(el("p", { "data-reveal": "", text: t }), $("#about-sup")); });
+    // Small facts under the oscilloscope: counted from data.js, so they stay up to date.
+    var stats = $("#lab-stats");
+    if (stats) {
+      [[publishedSorted.length, "Publications"], [1 + current.length, "Members"], [(G.areas || []).filter(visible).length, "Research areas"]].forEach(function (f) {
+        stats.appendChild(el("div", { class: "lab-stat" }, [el("dt", { text: f[1] }), el("dd", { text: String(f[0]) })]));
+      });
+    }
     var sup = $("#about-sup");
     sup.appendChild(document.createTextNode("Led by "));
     sup.appendChild(el("a", { href: "team.html", text: pi.name }));
