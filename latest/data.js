@@ -73,7 +73,7 @@ window.SITE = {
     // ---- Home page: About section ----
     aboutHeadline: "Semiconductor Devices, Analog IC and Biosensors Lab (SDAB)",
     about: [
-      "The Semiconductor Devices, Analog IC and Biosensors Lab (SDAB) is a research group in the Department of Electrical and Electronic Engineering at United International University. Our work spans semiconductor devices and device-based sensors, low-voltage, low-power analog and RF circuits, and front-end circuits for wearable and biomedical applications.",
+      "SDAB is a research group in the Department of Electrical and Electronic Engineering at United International University. Our work spans semiconductor devices and device-based sensors, low-voltage, low-power analog and RF circuits, and front-end circuits for wearable and biomedical applications.",
       "Our members work together on circuit design and analysis, from the first idea and simulation through to writing up the results for publication.",
       "Explore our ongoing research, meet our team members, and read our publications on this website."
     ],
