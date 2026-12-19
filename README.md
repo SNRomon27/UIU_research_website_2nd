@@ -43,7 +43,7 @@ Ongoing projects (`papers` with `type: "ongoing"`) appear as tiles in the order 
 
 Fields from the first design that this design does not use: `heroSlides`, `teamBanner`, `interests`, `showWhere`. They can stay; they are simply ignored.
 
-Team page groups are chosen automatically: the supervisor, then everyone whose `role` contains "Assistant" (Research Assistants), then everyone else (Undergraduate Researchers). To put someone in a different group, add `group: "Group name"` to their entry. `status: "alumni"` moves a person to Alumni.
+Team page groups are chosen automatically (Supervisor, Research Associates, Research Assistants, Undergraduate Researchers, any other custom group, Alumni; the Home page row follows the same order). Details: the supervisor, then everyone whose `role` contains "Assistant" (Research Assistants), then everyone else (Undergraduate Researchers). To put someone in a different group, add `group: "Group name"` to their entry. `status: "alumni"` moves a person to Alumni.
 
 By default a photo is cropped to a square. Add `photoFull: true` to a person to show their photo whole, in its original proportions, fitted inside the same square box (nothing is cropped or zoomed). In the profile pop-up it is shown at its full size.
 

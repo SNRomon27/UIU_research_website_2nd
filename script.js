@@ -206,6 +206,16 @@
   var members = (D.members || []).filter(visible);
   var current = members.filter(function (m) { return m.status !== "alumni"; });
   var alumni = members.filter(function (m) { return m.status === "alumni"; });
+  // Team groups: chosen from "group" in data.js, else from the role. Shared by the Home and Team pages.
+  function groupOf(m) {
+    if (m.isPi) { return "Supervisor"; }
+    if (m.status === "alumni") { return "Alumni"; }
+    if (m.group) { return m.group; }
+    return /assistant/i.test(m.role || "") ? "Research Assistants" : "Undergraduate Researchers";
+  }
+  // Fixed order for the usual groups; any other custom group comes after the undergraduates and before Alumni.
+  var GROUP_RANK = { "Supervisor": 0, "Research Associates": 0.5, "Research Assistants": 1, "Undergraduate Researchers": 2, "Alumni": 9 };
+  function groupRank(g) { return g in GROUP_RANK ? GROUP_RANK[g] : 5; }
   var supervisor = { name: pi.name, role: pi.title + ", " + pi.department, bio: pi.bio, photo: pi.photo, linkedin: pi.linkedin, uiu: pi.uiu, email: pi.email, links: pi.links, isPi: true };
   // Newest first (by "date" when given, otherwise by year); same date keeps the order in data.js.
   var publishedSorted = published.map(function (p, i) { return { p: p, i: i, k: p.date || (String(p.year) + "-00-00") }; })
@@ -718,7 +728,11 @@
     ongoing.slice(0, 3).forEach(function (p, i) { ho.appendChild(projectCard(p, i)); });
 
     var hp = $("#home-people");
-    [supervisor].concat(current).forEach(function (m) { hp.appendChild(personCard(m)); });
+    // Home row follows the same group order as the Team page (stable: people in one group keep their order in data.js).
+    hp.appendChild(personCard(supervisor));
+    current.map(function (m, i) { return { m: m, i: i }; })
+      .sort(function (a, b) { return groupRank(groupOf(a.m)) - groupRank(groupOf(b.m)) || a.i - b.i; })
+      .forEach(function (x) { hp.appendChild(personCard(x.m)); });
 
     mixText($("#join-title"), G.joinTitle || J.title || "Join the group");
     $("#join-text").textContent = J.text || "";
@@ -844,18 +858,11 @@
     };
     Object.keys(mosaics).forEach(function (sel) { mosaics[sel].forEach(function (t) { $(sel).appendChild(t); }); });
 
-    function groupOf(m) {
-      if (m.isPi) { return "Supervisor"; }
-      if (m.status === "alumni") { return "Alumni"; }
-      if (m.group) { return m.group; }
-      return /assistant/i.test(m.role || "") ? "Research Assistants" : "Undergraduate Researchers";
-    }
     var everyone = [supervisor].concat(current, alumni);
     var groups = [];
     everyone.forEach(function (m) { var g = groupOf(m); if (groups.indexOf(g) === -1) { groups.push(g); } });
     // Fixed order for the usual groups; any other group (a custom "group" in data.js) comes before Alumni.
-    var rank = { "Supervisor": 0, "Research Assistants": 1, "Undergraduate Researchers": 2, "Alumni": 9 };
-    groups.sort(function (a, b) { return (a in rank ? rank[a] : 5) - (b in rank ? rank[b] : 5); });
+    groups.sort(function (a, b) { return groupRank(a) - groupRank(b); });
     var tkey = "all", chips = $("#team-chips"), tq = $("#team-search"), out = $("#team-groups");
     function draw() {
       var term = tq.value.trim().toLowerCase();
