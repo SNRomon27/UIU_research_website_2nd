@@ -256,6 +256,19 @@ a { color: inherit; text-underline-offset: 3px; }
 .og-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: 16px; }
 .og-stats dd { margin: 0; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--text); }
 .og-stats dt { margin-top: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.og-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.og-stage { appearance: none; display: flex; align-items: center; gap: 16px; text-align: left; font: inherit; color: var(--text); background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 20px; cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s; }
+.og-stage:hover { border-color: var(--orange); transform: translateY(-2px); }
+.og-stage[aria-pressed="true"] { background: var(--night); border-color: var(--night); color: var(--on-dark); }
+.og-stage-n { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--orange); min-width: 1.1ch; }
+.og-stage-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.og-stage-t strong { font-size: 1rem; font-weight: 700; }
+.og-stage-t span { font-size: 0.82rem; color: var(--muted); }
+.og-stage[aria-pressed="true"] .og-stage-t span { color: var(--on-dark-muted); }
+.og-empty { padding: 28px; border: 1.5px dashed var(--line); border-radius: 12px; text-align: center; color: var(--muted); }
+.ptile-status.is-review { background: #FFF1D6; border-color: #E9B44C; color: #7A4B00; }
+.ptile-status.is-review::before { background: #E9B44C; }
+@media (max-width: 760px) { .og-stages { grid-template-columns: minmax(0, 1fr); } }
 .og-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .og-count { min-height: 1.4em; margin-bottom: 14px; color: var(--muted); font-size: 0.9rem; }
 #projects-title { scroll-margin-top: 110px; }
@@ -279,7 +292,7 @@ sub { font-size: 0.72em; line-height: 0; }
 /* People grid (home and team) */
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 32px 20px; }
 #home-people { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-.person-card { display: block; width: 100%; text-align: left; appearance: none; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
+.person-card { display: block; width: 100%; text-align: left; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
 .person-photo, .person-ph { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 8px; background: var(--cream); transition: transform 0.3s var(--ease); }
 .person-ph { display: grid; place-items: center; background: var(--night); color: var(--orange); font-weight: 800; font-size: 2.4rem; letter-spacing: -0.03em; }
 .person-card:hover .person-photo, .person-card:hover .person-ph { transform: translateY(-3px); }
@@ -365,7 +378,25 @@ sub { font-size: 0.72em; line-height: 0; }
 .group-block { margin-top: 48px; }
 .group-block h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); font-weight: 400; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
 
-/* Profile dialog */
+/* Profile page (profile.html): the whole photo, never cropped, beside the full biography */
+.pf-section { padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.pf { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: 28px; }
+.pf-photo-col { position: sticky; top: 100px; }
+.pf-photo { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--cream); box-shadow: 0 30px 60px -36px rgba(14, 12, 11, 0.5); }
+.pf-ph { display: grid; place-items: center; aspect-ratio: 1; border-radius: 14px; background: var(--night); color: var(--orange); font-size: 5rem; font-weight: 800; }
+.pf-body h1 { margin-top: 10px; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.03em; }
+.pf-role { margin-top: 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-ink); }
+.pf-body .icons { margin: 22px 0 6px; }
+.pf-bio { margin-top: 18px; max-width: 46em; }
+.pf-bio p { margin-top: 16px; color: var(--muted); font-size: 1.03rem; }
+.pf-back { margin-top: 48px; }
+.chev-back { transform: rotate(-135deg); margin: 0 6px 0 2px; }
+.pf-missing { display: block; }
+.pf-missing h1 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem); }
+.pf-missing p { margin-top: 12px; color: var(--muted); }
+@media (max-width: 860px) { .pf { grid-template-columns: minmax(0, 1fr); } .pf-photo-col { position: static; max-width: 420px; } }
+
+/* Profile dialog (also used by the project "View details" pop-up) */
 .profile-dialog { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 14px; background: var(--paper); color: var(--text); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6); }
 .profile-dialog::backdrop { background: rgba(14, 12, 11, 0.72); }
 .profile { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
