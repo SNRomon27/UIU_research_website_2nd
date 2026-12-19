@@ -13,7 +13,8 @@ The layout takes ideas from a modern university research-laboratory website: a d
 | Page | File | What it shows |
 |------|------|---------------|
 | Home | `index.html` | Hero with the two latest papers, About us, Research focus, Recent publications (tiles), Ongoing research, People, Join the group |
-| Research -> Ongoing Research | `ongoing.html` | Project index and numbers, project tiles with filter buttons by focus area ("View details" opens a short overview and the author contributions), focus areas |
+| Research -> Ongoing Research | `ongoing.html` | Three segments: Ongoing projects, Under review and Accepted (buttons with counts, also 0), filter buttons by focus area, project tiles ("View details" opens a short overview and the authors), focus areas |
+| Profile (opens from "View profile") | `profile.html?m=<name-slug>` | A member's full page in a new tab: whole photo, full biography and profile links |
 | Research -> Publications | `publications.html` | All papers, newest first: filter by type, search, more papers load as you scroll, Read more, View paper, Cite |
 | Team | `team.html` | Supervisor, Research Assistants, Undergraduate Researchers (filters and search); click a person to read the full profile |
 
@@ -30,7 +31,9 @@ Fields used only by this design (all in the `GROUP` section):
 - `focusStatement`: the large statement in the "Research focus" section.
 - `affiliations[].logo`: a logo file in `images/logos/`, shown in the footer.
 
-- `credits`: the "Designed by ..." line in the footer. Each person is `{ name: "<member name exactly as in MEMBERS>", show: "<short name shown>" }`; clicking a name opens that person's profile pop-up. Remove the `credits` block to hide the line.
+- `credits`: the "Designed by ..." line in the footer. Each person is `{ name: "<member name exactly as in MEMBERS>", show: "<short name shown>" }`; clicking a name opens that person's profile page in a new tab. Remove the `credits` block to hide the line.
+
+The **status** of an ongoing project decides its segment on the Ongoing page: a status containing "Accepted" goes to **Accepted**, one containing "Under review" goes to **Under review**, anything else (e.g. "Writing", "In progress") stays in **Ongoing projects**. Change the status and the project moves by itself.
 
 Ongoing projects (`papers` with `type: "ongoing"`) appear as tiles in the order they are written in `data.js`. Each one can have:
 - `description`: one line shown on the tile.

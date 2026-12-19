@@ -298,18 +298,25 @@
     li._fit = function () { fitters.forEach(function (b) { b._fit(); }); };
     return li;
   }
+  // Where a project sits on the Ongoing page, taken from its status: "Accepted ..." -> accepted, "Under review" -> review, anything else -> ongoing.
+  function stageOf(p) {
+    var st = String(p.status || "");
+    if (/accept/i.test(st)) { return "accepted"; }
+    if (/review/i.test(st)) { return "review"; }
+    return "ongoing";
+  }
   // Ongoing project tile: picture, number and status, focus areas, title, one line, authors, "View details".
   function projectCard(p, i) {
     var src = imgSrc(p.image), num = (i < 9 ? "0" : "") + (i + 1);
     var btn = el("button", { class: "btn btn-dark btn-sm ptile-btn", type: "button" }, ["View details", chev()]);
     btn.addEventListener("click", function () { openProject(p, i); });
     var areas = p.areas || [];
-    return el("article", { class: "ptile" + (src ? "" : " no-img"), id: "project-" + (i + 1), "data-areas": areas.join("|"), "data-reveal": "" }, [
+    return el("article", { class: "ptile" + (src ? "" : " no-img"), id: "project-" + (i + 1), "data-stage": stageOf(p), "data-areas": areas.join("|"), "data-reveal": "" }, [
       el("div", { class: "ptile-media" }, [src ? el("img", { class: "ptile-img", src: src, alt: "", loading: "lazy" }) : null]),
       el("div", { class: "ptile-body" }, [
         el("p", { class: "ptile-meta" }, [
           el("span", { class: "ptile-num", text: num }),
-          p.status ? el("span", { class: "ptile-status" + (/accept/i.test(p.status) ? " is-accepted" : ""), text: p.status }) : null
+          p.status ? el("span", { class: "ptile-status" + (stageOf(p) === "accepted" ? " is-accepted" : (stageOf(p) === "review" ? " is-review" : "")), text: p.status }) : null
         ]),
         areas.length ? el("p", { class: "ptile-tags" }, areas.map(function (a) { return el("span", { text: a }); })) : null,
         richText(el("h3", {}), p.title),
@@ -368,39 +375,17 @@
     ]);
   }
 
-  /* ---------- Profile pop-up (Team and Home) ---------- */
-  var dialog = null;
-  function openProfile(m) {
-    if (!dialog) {
-      dialog = el("dialog", { class: "profile-dialog", "aria-labelledby": "dlg-name" });
-      dialog.addEventListener("click", function (e) { if (e.target === dialog) { dialog.close(); } });   // click outside closes
-      document.body.appendChild(dialog);
-    }
-    dialog.textContent = "";
-    var close = el("button", { class: "dialog-close", type: "button", "aria-label": "Close profile", text: "\u00d7" });
-    close.addEventListener("click", function () { dialog.close(); });
-    dialog.appendChild(el("div", { class: "profile" }, [
-      photo(m.name, m.photo, "profile-photo", "profile-ph", m.photoFull),
-      el("div", { class: "profile-body" }, [
-        el("h2", { id: "dlg-name", text: m.name }),
-        m.role ? el("p", { class: "profile-role", text: m.role }) : null,
-        el("div", { class: "profile-bio" }, paras(m.bio || m.interest).map(function (t) { return el("p", { text: t }); })),
-        profileIcons(m)
-      ])
-    ]));
-    dialog.appendChild(close);
-    if (typeof dialog.showModal === "function") { dialog.showModal(); } else { dialog.setAttribute("open", ""); }
-    close.focus();
-  }
+  // A person's own page: profile.html?m=<slug>. "View profile" opens it in a new tab.
+  function slugOf(name) { return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function profileUrl(m) { return "profile.html?m=" + encodeURIComponent(slugOf(m.name)); }
   function personCard(m) {
-    var btn = el("button", { class: "person-card", type: "button", "aria-haspopup": "dialog" }, [
+    var a = el("a", { class: "person-card", href: profileUrl(m), target: "_blank", rel: "noopener", title: "View profile of " + m.name + " (opens in a new tab)" }, [
       photo(m.name, m.photo, "person-photo", "person-ph", m.photoFull),
       el("p", { class: "person-name", text: m.name }),
       m.role ? el("p", { class: "person-role", text: m.role }) : null,
       el("p", { class: "person-more", text: "View profile" })
     ]);
-    btn.addEventListener("click", function () { openProfile(m); });
-    return el("li", { "data-reveal": "" }, [btn]);
+    return el("li", { "data-reveal": "" }, [a]);
   }
 
   /* =====================================================================
@@ -647,7 +632,7 @@
     if (src) { $("#f-logos").appendChild(u ? el("a", { href: u, target: "_blank", rel: "noopener", title: a.name }, [inner]) : el("span", {}, [inner])); }
     $("#f-affils").appendChild(u ? el("a", { href: u, target: "_blank", rel: "noopener", text: a.name }) : el("p", { text: a.name }));
   });
-  // "Designed by ..." in the footer. Each name opens that person's profile pop-up (same as "View profile").
+  // "Designed by ..." in the footer. Each name opens that person's profile page in a new tab (same as "View profile").
   var credits = (G.credits && G.credits.people) || [];
   if (credits.length) {
     var cr = $("#f-credit");
@@ -657,9 +642,7 @@
       var person = everyoneForCredit.filter(function (m) { return m.name === c.name; })[0];
       if (i > 0) { cr.appendChild(document.createTextNode(i === credits.length - 1 ? " and " : ", ")); }
       if (person) {
-        var btn = el("button", { class: "credit-link", type: "button", "aria-haspopup": "dialog", title: "View profile of " + person.name, text: c.show || person.name });
-        btn.addEventListener("click", function () { openProfile(person); });
-        cr.appendChild(btn);
+        cr.appendChild(el("a", { class: "credit-link", href: profileUrl(person), target: "_blank", rel: "noopener", title: "View profile of " + person.name + " (opens in a new tab)", text: c.show || person.name }));
       } else {
         cr.appendChild(document.createTextNode(c.show || c.name));
       }
@@ -752,36 +735,71 @@
     ongoing.forEach(function (p, i) { pr.appendChild(projectCard(p, i)); });
 
     // Hero numbers, counted from data.js
-    var accepted = ongoing.filter(function (p) { return /accept/i.test(p.status || ""); }).length;
+    var accepted = ongoing.filter(function (p) { return stageOf(p) === "accepted"; }).length;
     var people = {};
     ongoing.forEach(function (p) { (p.authors || []).forEach(function (a) { people[a] = 1; }); });
     [[ongoing.length, "Projects"], [accepted, "Accepted"], [Object.keys(people).length, "Authors"]].forEach(function (f) {
       $("#og-stats").appendChild(el("div", {}, [el("dt", { text: f[1] }), el("dd", { text: String(f[0]) })]));
     });
 
-    // Filter by focus area (buttons above the tiles; the focus-area cards below do the same)
-    var fkey = "all";
-    function applyFilter(key) {
-      fkey = key; var shown = 0;
+    // Three segments, by stage: Ongoing projects (default), Under review, Accepted. The two buttons show how many projects each holds
+    // (also 0). A project moves between segments automatically when its "status" in data.js changes.
+    var STAGES = [
+      { key: "ongoing", hash: "ongoing", label: "Ongoing projects", note: "Work in progress", empty: "No other project is in progress right now." },
+      { key: "review", hash: "under-review", label: "Under review", note: "Submitted, waiting for a decision", empty: "No project is under review right now. Papers will appear here as soon as they are submitted." },
+      { key: "accepted", hash: "accepted", label: "Accepted", note: "Accepted for publication", empty: "No accepted paper yet. Accepted papers will appear here." }
+    ];
+    var stageCount = {};
+    STAGES.forEach(function (g) { stageCount[g.key] = ongoing.filter(function (p) { return stageOf(p) === g.key; }).length; });
+    var skey = "ongoing", fkey = "all";
+    var emptyEl = el("p", { class: "og-empty" }); emptyEl.hidden = true;
+    pr.parentNode.insertBefore(emptyEl, pr.nextSibling);
+    function render() {
+      var stage = STAGES.filter(function (g) { return g.key === skey; })[0], shown = 0;
       Array.prototype.forEach.call(pr.querySelectorAll(".ptile"), function (t) {
-        var on = key === "all" || (t.getAttribute("data-areas") || "").split("|").indexOf(key) !== -1;
+        var on = t.getAttribute("data-stage") === skey && (fkey === "all" || (t.getAttribute("data-areas") || "").split("|").indexOf(fkey) !== -1);
         t.hidden = !on; if (on) { shown++; }
       });
-      Array.prototype.forEach.call($("#og-filter").children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-key") === key)); });
-      $("#og-count").textContent = key === "all" ? "" : shown + (shown === 1 ? " project" : " projects") + " in " + key + ".";
+      Array.prototype.forEach.call($("#og-stages").children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-key") === skey)); });
+      // area buttons count only the projects of the open segment
+      Array.prototype.forEach.call($("#og-filter").children, function (b) {
+        var k = b.getAttribute("data-key"), n = ongoing.filter(function (p) { return stageOf(p) === skey && (k === "all" || (p.areas || []).indexOf(k) !== -1); }).length;
+        b.querySelector(".n").textContent = String(n);
+        b.setAttribute("aria-pressed", String(k === fkey));
+        b.hidden = k !== "all" && !n && k !== fkey;
+      });
+      var noun = skey === "review" ? (shown === 1 ? "project" : "projects") + " under review" : (skey === "accepted" ? "accepted " : "ongoing ") + (shown === 1 ? "project" : "projects");
+      $("#og-count").textContent = shown ? "Showing " + shown + " " + noun + (fkey === "all" ? "" : " in " + fkey) + "." : "";
+      emptyEl.hidden = !!shown;
+      emptyEl.textContent = shown ? "" : (fkey === "all" || !stageCount[skey] ? stage.empty : "No " + stage.label.toLowerCase() + " project in " + fkey + ".");
     }
-    [["all", "All projects", ongoing.length]].concat(areas2.map(function (a) {
-      return [a.title, a.title, ongoing.filter(function (p) { return (p.areas || []).indexOf(a.title) !== -1; }).length];
-    })).forEach(function (f) {
-      if (f[0] !== "all" && !f[2]) { return; }
-      var b = el("button", { class: "chip", type: "button", "data-key": f[0], "aria-pressed": "false" }, [f[1], el("span", { class: "n", text: String(f[2]) })]);
-      b.addEventListener("click", function () { applyFilter(f[0]); });
+    function setStage(key, keepArea) { skey = key; if (!keepArea) { fkey = "all"; } render(); }
+    STAGES.forEach(function (g) {
+      var b = el("button", { class: "og-stage", type: "button", "data-key": g.key, "aria-pressed": "false" }, [
+        el("span", { class: "og-stage-n", text: String(stageCount[g.key]) }),
+        el("span", { class: "og-stage-t" }, [el("strong", { text: g.label }), el("span", { text: g.note })])
+      ]);
+      b.addEventListener("click", function () { setStage(g.key); try { history.replaceState(null, "", "#" + g.hash); } catch (e) { /* previews */ } });
+      $("#og-stages").appendChild(b);
+    });
+    [["all", "All areas"]].concat(areas2.map(function (a) { return [a.title, a.title]; })).forEach(function (f) {
+      var b = el("button", { class: "chip", type: "button", "data-key": f[0], "aria-pressed": "false" }, [f[1], el("span", { class: "n", text: "0" })]);
+      b.addEventListener("click", function () { fkey = f[0]; render(); });
       $("#og-filter").appendChild(b);
     });
-    applyFilter("all");
+    // Open the segment named in the address (#accepted, #under-review, #ongoing)
+    function stageFromHash() { var h = (window.location.hash || "").slice(1); return STAGES.filter(function (g) { return g.hash === h; })[0]; }
+    setStage(stageFromHash() ? stageFromHash().key : "ongoing");
+    window.addEventListener("hashchange", function () { var g = stageFromHash(); if (g) { setStage(g.key); } });
+    // Focus-area cards below filter the projects too: open a segment that has projects in that area
     Array.prototype.forEach.call($("#pillars").children, function (card, k) {
       card.setAttribute("href", "#projects-title");
-      card.addEventListener("click", function () { if (areas2[k]) { applyFilter(areas2[k].title); } });
+      card.addEventListener("click", function () {
+        var title = areas2[k] && areas2[k].title; if (!title) { return; }
+        var inArea = function (g) { return ongoing.some(function (p) { return stageOf(p) === g && (p.areas || []).indexOf(title) !== -1; }); };
+        var pick = inArea(skey) ? skey : (["ongoing", "review", "accepted"].filter(inArea)[0] || skey);
+        fkey = title; setStage(pick, true);
+      });
     });
 
   }
@@ -835,6 +853,31 @@
     }
     moreEl.addEventListener("click", renderMore);
     apply();
+  }
+
+  if (page === "profile") {
+    var wanted = (new URLSearchParams(window.location.search).get("m") || "").toLowerCase();
+    var allPeople = [supervisor].concat(current, alumni);
+    var who = allPeople.filter(function (m) { return slugOf(m.name) === wanted; })[0];
+    var pf = $("#pf");
+    if (!who) {
+      document.title = "Profile not found | " + G.name;
+      $("#pf-crumb").textContent = "Not found";
+      pf.className = "pf pf-missing";
+      pf.appendChild(el("h1", { id: "pf-name", text: "We could not find that profile" }));
+      pf.appendChild(el("p", { text: "The link may be old or mistyped. You can find everyone on the Team page." }));
+    } else {
+      document.title = who.name + " | " + G.name;
+      $("#pf-crumb").textContent = who.name;
+      pf.appendChild(el("div", { class: "pf-photo-col" }, [photo(who.name, who.photo, "pf-photo", "pf-ph")]));
+      pf.appendChild(el("div", { class: "pf-body" }, [
+        el("p", { class: "eyebrow", text: groupOf(who) === "Supervisor" ? "Supervisor" : (groupOf(who) === "Alumni" ? "Alumni" : "Team member") }),
+        el("h1", { id: "pf-name", text: who.name }),
+        who.role ? el("p", { class: "pf-role", text: who.role }) : null,
+        profileIcons(who),
+        el("div", { class: "pf-bio" }, paras(who.bio || who.interest).map(function (t) { return el("p", { text: t }); }))
+      ]));
+    }
   }
 
   if (page === "team") {
