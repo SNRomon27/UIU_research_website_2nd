@@ -1,0 +1,3 @@
+branch=subbranch_v27
+commit=f9cd9e7
+time=2026-12-19T19:42:51Z

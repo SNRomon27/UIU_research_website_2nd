@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Ongoing Research | SDIC Lab</title>
+  <meta name="description" content="Ongoing research of the SDIC Lab, UIU.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ongoing">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="mainbar">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="#0E0C0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h5l3-7 4 13 3-9 2 3h5"/></svg></span><span class="brand-text"><span class="brand-name" id="brand-name">SDIC Lab</span><span class="brand-sub">UIU &middot; EEE</span></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span>Menu</span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-sub">
+            <a href="ongoing.html" aria-current="page">Research</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-research"><span class="sr-only">Show Research submenu</span></button>
+            <ul class="submenu" id="sub-research">
+              <li><a href="ongoing.html" aria-current="page">Ongoing Research</a></li>
+              <li><a href="publications.html">Publications</a></li>
+            </ul>
+          </li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="index.html#join">Join us</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero: title and a few numbers -->
+    <section class="og-hero" aria-labelledby="page-title">
+      <div class="container og-hero-grid">
+        <div class="og-hero-text">
+          <p class="eyebrow">Research &middot; Ongoing</p>
+          <h1 id="page-title">Work in <strong>progress</strong></h1>
+          <p class="text">The projects our members are working on now, from nanoscale devices to low-power analog circuits and biomedical front-ends. Open a project for a short overview and its authors.</p>
+        </div>
+        <dl class="og-stats" id="og-stats"></dl>
+      </div>
+    </section>
+
+    <!-- Projects with filter buttons by focus area -->
+    <section class="section section-cream og-projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Projects</p>
+            <h2 class="mix" id="projects-title">Current <strong>projects</strong></h2>
+          </div>
+          <a class="btn btn-line" href="publications.html">Read our publications <span class="chev" aria-hidden="true"></span></a>
+        </div>
+        <div class="og-filter" role="group" aria-label="Filter projects by focus area" id="og-filter"></div>
+        <p class="og-count" id="og-count" aria-live="polite"></p>
+        <div class="ptiles" id="projects"></div>
+      </div>
+    </section>
+
+    <!-- Focus areas: clicking one filters the projects above -->
+    <section class="section" id="focus" aria-labelledby="focus-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Focus areas</p>
+            <h2 class="mix" id="focus-title">Where the projects <strong>fit</strong></h2>
+          </div>
+        </div>
+        <div class="pillars" id="pillars"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="#0E0C0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h5l3-7 4 13 3-9 2 3h5"/></svg></span><span class="brand-text"><span class="brand-name" id="f-name">SDIC Lab</span><span class="brand-sub">UIU &middot; EEE</span></span></a>
+          <p id="f-where"></p>
+          <a class="mail" id="f-mail" href="#"></a>
+        </div>
+        <nav class="f-col" aria-label="Explore">
+          <p class="f-title">Explore</p>
+          <a href="index.html">Home</a>
+          <a href="ongoing.html">Ongoing Research</a>
+          <a href="publications.html">Publications</a>
+          <a href="team.html">Team</a>
+        </nav>
+        <div class="f-col">
+          <p class="f-title">Supervisor</p>
+          <p id="f-sup"></p>
+          <a href="team.html">Meet the team</a>
+          <a href="index.html#join">Join the group</a>
+        </div>
+        <div class="f-col">
+          <p class="f-title">Affiliations</p>
+          <div id="f-affils"></div>
+        </div>
+      </div>
+      <div class="footer-logos" id="f-logos"></div>
+      <div class="footer-bottom">
+        <p id="f-copy"></p>
+        <p id="f-credit" hidden></p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">Please turn on JavaScript to see the content of this page.</p></noscript>
+  <script>
+    // If data.js has a mistake, remember where, so the page can point to it.
+    window.addEventListener("error", function (e) {
+      if (e.filename && /data\.js/.test(e.filename) && !window.__dataError) {
+        window.__dataError = { line: e.lineno, message: e.message };
+      }
+    });
+  </script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
