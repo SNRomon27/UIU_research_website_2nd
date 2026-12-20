@@ -186,7 +186,7 @@ window.SITE = {
     ], photo: "team/mohammad-johirul-islam.jpg" },
 
     // Photos are in images/team. Each member opens a full profile page (profile.html) from "View profile".
-    { name: "Rifatuzzaman Apu", role: "Research Assistant", bio: "Rifatuzzaman Apu received his B.Sc. degree in Electrical and Electronic Engineering from United International University (UIU), Bangladesh. He is currently a Research Assistant in the Department of Electrical and Electronic Engineering at UIU, specializing in CMOS analog and mixed-signal IC design. His research experience includes the design, simulation, and physical layout of OTAs, LNAs, biomedical analog front-ends, a 45-nm CMOS-based fetal ECG monitoring system with machine-learning-based health assessment, a 45-nm CMOS-based leadless pacemaker, and RF circuits. He has also designed a double-balanced Gilbert mixer using the IHP SG13G2 130-nm RF CMOS technology. His technical expertise includes Cadence Virtuoso, Xschem, Xyce, and Ngspice. His research interests include low-power analog ICs, RFICs, biomedical circuits, and sensor interfaces.", linkedin: "https://www.linkedin.com/in/rifatuzzaman-apu-69230229a/", email: "rifatuzzamanapu@gmail.com", links: [{ label: "Google Scholar", url: "https://scholar.google.com/citations?user=FwOe0kAAAAAJ&hl=en" }], photo: "team/rifatuzzaman-apu.jpg" },
+    { name: "Rifatuzzaman Apu", role: "Research Assistant", bio: "Rifatuzzaman Apu received his B.Sc. degree in Electrical and Electronic Engineering from United International University (UIU), Bangladesh. He is currently a Research Assistant in the Department of Electrical and Electronic Engineering at UIU, specializing in CMOS analog and mixed-signal IC design. His research experience includes the design, simulation, and physical layout of OTAs, LNAs, biomedical analog front-ends, a 45-nm CMOS-based fetal ECG monitoring system with machine-learning-based health assessment, a 45-nm CMOS-based leadless pacemaker, and RF circuits. He has also designed a double-balanced Gilbert mixer using the IHP SG13G2 130-nm RF CMOS technology. His technical expertise includes Cadence Virtuoso, Xschem, Xyce, and Ngspice. His research interests include low-power analog ICs, RFICs, biomedical circuits, and sensor interfaces.", linkedin: "https://www.linkedin.com/in/rifatuzzaman-apu-69230229a/", email: "rifatuzzamanapu@gmail.com", links: [{ label: "Google Scholar", url: "https://scholar.google.com/citations?user=FwOe0kAAAAAJ&hl=en" }, { label: "ResearchGate", url: "https://www.researchgate.net/profile/Rifatuzzaman-Apu?ev=hdr_xprf" }], photo: "team/rifatuzzaman-apu.jpg" },
     { name: "M. Samaun Nour Romon", role: "Undergraduate Researcher", bio: "M. Samaun Nour Romon is a final-year B.Sc. student in Electrical and Electronic Engineering at United International University (UIU), Dhaka, Bangladesh. His research focuses on edge-deployed computer vision, machine learning anomaly detection, and VLSI circuit design. Currently, he is developing an intelligent multi-camera surveillance and access-control system leveraging YOLO11 and trajectory tracking on embedded platforms (Raspberry Pi 5, ESP32), mentored by Dr. Siddique Md. Lutful Kabir. His broader technical interests span RTL design and verification (Verilog HDL) and physical layout design in Cadence Virtuoso. Alongside his research, he serves as President of the UIU Electrical and Electronic Club (UIUEEC).", linkedin: "https://www.linkedin.com/in/msamaun27/", email: "samaun.romon@gmail.com", photo: "team/samaun-nour-romon.jpg" },
     { name: "Md. Towhidur Rahaman Nahid", role: "Undergraduate Researcher", bio: [
       "Md. Towhidur Rahaman Nahid is an undergraduate student in the Department of Electrical and Electronic Engineering with research interests in Embedded Systems, Robotics, Artificial Intelligence, VLSI, and Analog Circuit Design. His work focuses on integrating machine learning with embedded systems to develop intelligent and efficient hardware-based solutions. Alongside embedded system research, he is actively involved in chip design and analog circuit development, with particular interests in low-power and low-noise circuit design.",
@@ -318,6 +318,20 @@ window.SITE = {
       overview: "A low-noise amplifier in 45-nm CMOS for measuring weak, low-frequency biomedical signals. Chopper stabilization moves the signal away from the amplifier's offset and 1/f noise before it is amplified, then brings it back, so that very slow signals can be measured with high sensitivity.",
       image: "project-chopper-lna.svg",
       authors: [],   // authors to be added
+      contributions: [],
+      links: []
+    },
+
+    {
+      type: "ongoing",
+      title: "A Compact, Low-Power, Highly-Sensitive Analog Front End Circuit for Blood-Glucose-Level Measurement",
+      short: "Glucose-sensing analog front end",
+      areas: ["Analog & Mixed-Signal IC Design", "Biomedical Sensors & Biosensors"],
+      status: "Under review",
+      description: "A small, low-power analog front end that reads the tiny signal of a blood-glucose sensor.",
+      overview: "An analog front end for measuring blood-glucose level. The aim is a circuit that is compact and low in power, so that it suits portable and wearable glucose monitoring, while staying sensitive enough to read the very small signal coming from the glucose sensor.",
+      image: "project-glucose-afe.svg",
+      authors: ["Md. Shahed Amin", "Mohammad Johirul Islam", "Rifatuzzaman Apu", "Md. Iqbal Bahar Chowdhury"],
       contributions: [],
       links: []
     },
