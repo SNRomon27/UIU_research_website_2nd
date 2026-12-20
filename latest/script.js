@@ -306,12 +306,18 @@
     return "ongoing";
   }
   // Ongoing project tile: picture, number and status, focus areas, title, one line, authors, "View details".
+  // Serial number of each project inside its own segment (0-based): the first ongoing project is 01, the first project under review is 01, ...
+  function serials(list) {
+    var c = {};
+    return list.map(function (p) { var k = stageOf(p); c[k] = (c[k] || 0) + 1; return c[k] - 1; });
+  }
+  // i = serial number inside the segment (0-based)
   function projectCard(p, i) {
     var src = imgSrc(p.image), num = (i < 9 ? "0" : "") + (i + 1);
     var btn = el("button", { class: "btn btn-dark btn-sm ptile-btn", type: "button" }, ["View details", chev()]);
     btn.addEventListener("click", function () { openProject(p, i); });
     var areas = p.areas || [];
-    return el("article", { class: "ptile" + (src ? "" : " no-img"), id: "project-" + (i + 1), "data-stage": stageOf(p), "data-areas": areas.join("|"), "data-reveal": "" }, [
+    return el("article", { class: "ptile" + (src ? "" : " no-img"), id: "project-" + stageOf(p) + "-" + (i + 1), "data-stage": stageOf(p), "data-areas": areas.join("|"), "data-reveal": "" }, [
       el("div", { class: "ptile-media" }, [src ? el("img", { class: "ptile-img", src: src, alt: "", loading: "lazy" }) : null]),
       el("div", { class: "ptile-body" }, [
         el("p", { class: "ptile-meta" }, [
@@ -708,7 +714,11 @@
 
     var ho = $("#home-ongoing");
     if (!ongoing.length) { ho.appendChild(el("p", { class: "empty", text: "Ongoing research will be listed here soon." })); }
-    ongoing.slice(0, 3).forEach(function (p, i) { ho.appendChild(projectCard(p, i)); });
+    // Home shows the projects in progress (the "Ongoing projects" segment); the rest are on the Ongoing Research page.
+    var homeList = ongoing.filter(function (p) { return stageOf(p) === "ongoing"; });
+    if (!homeList.length) { homeList = ongoing; }
+    var homeSer = serials(homeList);
+    homeList.slice(0, 3).forEach(function (p, i) { ho.appendChild(projectCard(p, homeSer[i])); });
 
     var hp = $("#home-people");
     // Home row follows the same group order as the Team page (stable: people in one group keep their order in data.js).
@@ -732,7 +742,8 @@
     if (!areas2.length) { $("#focus").hidden = true; }
     var pr = $("#projects");
     if (!ongoing.length) { pr.appendChild(el("p", { class: "empty", text: "Ongoing research will be listed here soon." })); }
-    ongoing.forEach(function (p, i) { pr.appendChild(projectCard(p, i)); });
+    var projSer = serials(ongoing);
+    ongoing.forEach(function (p, i) { pr.appendChild(projectCard(p, projSer[i])); });
 
     // Hero numbers, counted from data.js
     var accepted = ongoing.filter(function (p) { return stageOf(p) === "accepted"; }).length;
