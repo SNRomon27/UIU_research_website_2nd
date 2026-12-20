@@ -317,7 +317,7 @@ window.SITE = {
       description: "A chopper-stabilized low-noise amplifier for slow, weak biomedical signals.",
       overview: "A low-noise amplifier in 45-nm CMOS for measuring weak, low-frequency biomedical signals. Chopper stabilization moves the signal away from the amplifier's offset and 1/f noise before it is amplified, then brings it back, so that very slow signals can be measured with high sensitivity.",
       image: "project-chopper-lna.svg",
-      authors: [],   // authors to be added
+      authors: ["Mohammad Johirul Islam", "Rifatuzzaman Apu", "Md. Iqbal Bahar Chowdhury"],
       contributions: [],
       links: []
     },
